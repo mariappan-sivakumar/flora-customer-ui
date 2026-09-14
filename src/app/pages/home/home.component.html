@@ -1,0 +1,145 @@
+<ng-container *ngIf="company$ | async as company">
+  <!-- Hero Section -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-copy">
+      <span class="eyebrow">Hosur, Tamil Nadu · Est. on our own farm</span>
+      <h1 *ngIf="company.heroTitle; else defaultHeroTitle">{{ company.heroTitle }}</h1>
+      <ng-template #defaultHeroTitle>
+        <h1>Grown by hand.<br><em>Strung</em> with care.</h1>
+      </ng-template>
+      <p>{{ company.description || 'Imai Flora is a farmer-owned floral house outside Hosur, where every lotus bud, rose
+        and string of jasmine begins life in our own fields before it is hand-tied into garlands and bouquets — and
+        shipped to celebrations in more than 20 countries.' }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" routerLink="/garlands">View Our Garlands</a>
+        <a class="btn btn-line" routerLink="/contact">Talk to Us</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img [alt]="(company.name || 'Imai Flora') + ' Hero'"
+        [src]="company.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
+      <!-- <span class="hero-tag">Lotus &amp; Jasmine Vow Garland</span> -->
+    </div>
+  </section>
+
+  <!-- Thread Motif Divider -->
+  <div class="thread">
+    <div class="thread-line">
+      <span class="thread-bead">
+        <span class="tulip">
+          <svg fill="none" height="22" viewBox="0 0 40 56" width="16" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 6C16 6 13 10 13 15C13 20 16 24 20 26C24 24 27 20 27 15C27 10 24 6 20 6Z" stroke="#C9AE85"
+              stroke-width="1.6"></path>
+            <path d="M20 26V54" stroke="#C9AE85" stroke-width="1.6"></path>
+          </svg>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Metric Stat Band -->
+  <div class="stat-band">
+    <div class="wrap stats">
+      <ng-container *ngIf="company.kpis && company.kpis.length; else defaultStats">
+        <div class="stat" *ngFor="let kpi of company.kpis">
+          <div class="num">{{ kpi.kpiValue }}</div>
+          <div class="lbl">{{ kpi.kpiLabel }}</div>
+        </div>
+      </ng-container>
+      <ng-template #defaultStats>
+        <div class="stat">
+          <div class="num">20+</div>
+          <div class="lbl">Countries We Export To</div>
+        </div>
+        <div class="stat">
+          <div class="num">100%</div>
+          <div class="lbl">Own-Farm Sourced Blooms</div>
+        </div>
+        <div class="stat">
+          <div class="num">Daily</div>
+          <div class="lbl">Cut-to-Order Freshness</div>
+        </div>
+        <div class="stat">
+          <div class="num">2 Gen</div>
+          <div class="lbl">Of Craftsmanship</div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Best Sellers Section -->
+<section class="best-sellers-band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Customer Favourites</span>
+      <h2>Our Most-Loved Garlands</h2>
+      <p>The ceremonial signatures preferred by wedding planners, diaspora temples, and export curators worldwide.</p>
+    </div>
+    <div class="best-seller-grid">
+      <ng-container *ngIf="featuredGarlands$ | async as garlands">
+        <div class="craft-card" *ngFor="let garland of garlands">
+          <span class="bestseller-badge">Best Seller</span>
+          <div class="avail-indicator" *ngIf="garland.isAvailable">
+            <span class="dot"></span>Available
+          </div>
+          <div class="avail-indicator" style="color:var(--cream-dim)" *ngIf="!garland.isAvailable">
+            <span class="dot" style="background:var(--cream-dim)"></span>Unavailable
+          </div>
+          <div class="img">
+            <img [alt]="garland.name"
+              [src]="garland.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
+          </div>
+          <div class="body">
+            <span class="eyebrow">{{ (garland.materials && garland.materials.length) ? garland.materials[0] : 'Garland'
+              }}</span>
+            <h3>{{ garland.name }}</h3>
+            <p>{{ garland.description }}</p>
+            <div class="card-price-row">
+              <span class="price-val">₹{{ garland.price | number:'1.0-0' }}</span>
+              <a class="card-action-link" [routerLink]="['/garlands', garland.productCode]">Enquire →</a>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+<!-- Signature Craft Section -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Signature Craft</span>
+      <h2>Garlands made for the moment they're worn.</h2>
+      <p>Each design is built in layers — bud, petal and bead — so it holds its shape through hours of ceremony.</p>
+    </div>
+    <div class="craft-grid">
+      <ng-container *ngIf="signatureCollections$ | async as collections">
+        <div class="craft-card" *ngFor="let collection of collections">
+          <div class="img">
+            <img [alt]="collection.name"
+              [src]="collection.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
+          </div>
+          <div class="body">
+            <span class="eyebrow">Collection</span>
+            <h3>{{ collection.name }}</h3>
+            <p>{{ collection.description }}</p>
+            <a class="card-action-link" [routerLink]="['/collections']" style="margin-top: 14px;">View Collection →</a>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Band -->
+<div class="cta-band">
+  <span class="eyebrow">Plan With Us</span>
+  <h2 style="margin-top:14px;">Have a date in mind? Let's grow toward it.</h2>
+  <p>Bridal sets, reception garlands, bulk export orders or daily pooja flowers — tell us the occasion.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" routerLink="/collections">Browse Collections</a>
+    <a class="btn btn-line" routerLink="/contact">Contact Imai Flora</a>
+  </div>
+</div>

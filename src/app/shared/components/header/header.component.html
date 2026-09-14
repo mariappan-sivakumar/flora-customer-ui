@@ -1,0 +1,20 @@
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/">
+      <ng-container *ngIf="company$ | async as company; else defaultLogo">
+        <img *ngIf="company.imageUrl" [alt]="company.name + ' Emblem'" class="brand-logo-img" [src]="company.imageUrl">
+        <span class="brand-word"><b>{{ company.name.split(' ')[0] }}</b> {{ company.name.split(' ').slice(1).join(' ') }}</span>
+      </ng-container>
+      <ng-template #defaultLogo>
+        <span class="brand-word"><b>Imai</b> Flora</span>
+      </ng-template>
+    </a>
+    <nav class="links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/collections" routerLinkActive="active">Collection</a>
+      <a routerLink="/garlands" routerLinkActive="active">Product</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact Us</a>
+      <a class="nav-cta" routerLink="/contact">Enquire</a>
+    </nav>
+  </div>
+</header>

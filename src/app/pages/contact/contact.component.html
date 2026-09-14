@@ -1,0 +1,45 @@
+<section class="hero" style="padding:0;">
+  <div class="hero-copy">
+    <span class="eyebrow">Contact Us</span>
+    <h1 class="">Let's discuss your floral needs</h1>
+    <p class="">Reach out to us for bridal sets, temple garlands, or bulk exports.</p>
+  </div>
+  <div class="hero-img">
+    <div style="width: 100%; height: 100%; background: #2B2926; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px;">
+      <span class="eyebrow" style="color: #F4EFE6;">Map Placeholder</span>
+      <a href="https://maps.app.goo.gl/CfLM9LdnJeyNQ1zU8" target="_blank" class="btn btn-solid">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<ng-container *ngIf="company$ | async as company">
+  <div class="wrap split" style="padding-top: 80px; padding-bottom: 80px;">
+    <div class="split-text">
+      <div style="margin-bottom: 40px;">
+        <span class="eyebrow" style="display: block; margin-bottom: 12px;">Our Farm & Studio</span>
+        <h2 style="margin-bottom: 16px;">Imai Flora Floriculture Collective</h2>
+        <p style="font-size: 1.1rem; max-width: 400px; line-height: 1.6;">{{ company.address }}</p>
+      </div>
+
+      <div style="margin-bottom: 40px;">
+        <span class="eyebrow" style="display: block; margin-bottom: 12px;">Email Us</span>
+        <a [href]="'mailto:' + company.emailId" style="font-size: 1.2rem; color: #E4D3B5;">{{ company.emailId }}</a>
+      </div>
+
+      <div>
+        <span class="eyebrow" style="display: block; margin-bottom: 12px;">Call or WhatsApp</span>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <a [href]="'tel:' + company.phoneNumber" style="font-size: 1.2rem; color: #E4D3B5;">{{ company.phoneNumber }}</a>
+          <a [href]="'https://wa.me/' + company.whatsapp.replace('+', '')" target="_blank" class="btn btn-line" style="display: inline-flex; width: fit-content; margin-top: 10px;">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- No Contact form since backend doesn't exist for it. Left empty or add an image. -->
+    <div class="split-imgs">
+      <div style="aspect-ratio: 4/5; background: #2B2926; border: 1px solid rgba(228,211,181,0.18); border-radius: 2px;">
+        <img *ngIf="company.imageUrl" [src]="company.imageUrl" [alt]="company.name" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+</ng-container>

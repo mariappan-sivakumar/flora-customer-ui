@@ -1,0 +1,61 @@
+<footer>
+  <div class="wrap foot-grid">
+    <ng-container *ngIf="company$ | async as company; else fallbackFooter">
+      <div class="foot-brand">
+        <span class="brand-word"><b>Imai</b> Flora</span>
+        <p>{{ company.shortDescription || "A farmer's celebration — bouquets, wedding garlands, cut flowers and pooja flowers, grown in Hosur, Tamil Nadu." }}</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a routerLink="/">Home</a>
+        <a routerLink="/collections">Collection</a>
+        <a routerLink="/garlands">Product</a>
+        <a routerLink="/contact">Contact Us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Collections</h4>
+        <a routerLink="/collections">Bridal Sets &amp; Muhurtham</a>
+        <a routerLink="/collections">Temple &amp; Devotional</a>
+        <a routerLink="/collections">Festive Jasmine &amp; Marigold</a>
+      </div>
+      <div class="foot-col">
+        <h4>Reach Us</h4>
+        <p style="margin-bottom:6px;color:var(--cream);font-weight:500;">Imai Flora Floriculture Collective</p>
+        <p style="margin-bottom:10px;">{{ company.address || 'Survey No. 142/3, Thally Road, Hosur Floriculture SEZ, Krishnagiri Dist., Tamil Nadu 635109, India' }}</p>
+        <a [href]="'tel:' + (company.phoneNumber || '+919442188200')">{{ company.phoneNumber || '+91 94421 88200' }}</a>
+        <a [href]="'mailto:' + (company.emailId || 'exports@imaiflora.com')">{{ company.emailId || 'exports@imaiflora.com' }}</a>
+      </div>
+    </ng-container>
+    <ng-template #fallbackFooter>
+      <div class="foot-brand">
+        <span class="brand-word"><b>Imai</b> Flora</span>
+        <p>A farmer's celebration — bouquets, wedding garlands, cut flowers and pooja flowers, grown in Hosur, Tamil Nadu.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a routerLink="/">Home</a>
+        <a routerLink="/collections">Collection</a>
+        <a routerLink="/garlands">Product</a>
+        <a routerLink="/contact">Contact Us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Collections</h4>
+        <a routerLink="/collections">Bridal Sets &amp; Muhurtham</a>
+        <a routerLink="/collections">Temple &amp; Devotional</a>
+        <a routerLink="/collections">Festive Jasmine &amp; Marigold</a>
+      </div>
+      <div class="foot-col">
+        <h4>Reach Us</h4>
+        <p style="margin-bottom:6px;color:var(--cream);font-weight:500;">Imai Flora Floriculture Collective</p>
+        <p style="margin-bottom:10px;">Survey No. 142/3, Thally Road, Hosur Floriculture SEZ, Krishnagiri Dist., Tamil Nadu 635109, India</p>
+        <a href="tel:+919442188200">+91 94421 88200</a>
+        <a href="mailto:exports&#64;imaiflora.com">exports&#64;imaiflora.com</a>
+      </div>
+    </ng-template>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Imai Flora. All rights reserved. Hosur, Tamil Nadu.</span>
+    <span>A Farmer's Celebration · Grown with patience, harvested at dawn, flown with honor.</span>
+  </div>
+</footer>
+

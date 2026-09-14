@@ -1,0 +1,84 @@
+<!-- Loading State -->
+<div *ngIf="loadingCategory" style="padding: 100px; text-align: center; color: #C9C2B4;">
+  Loading collection...
+</div>
+
+<!-- Error / 404 State -->
+<div *ngIf="categoryError" style="padding: 100px 20px; text-align: center;">
+  <h2>Collection not found</h2>
+  <p style="margin-top: 20px;">We couldn't find the collection you're looking for.</p>
+  <a routerLink="/collections" class="btn btn-line" style="margin-top: 30px;">Return to Collections</a>
+</div>
+
+<!-- Category Found -->
+<ng-container *ngIf="category">
+  <section class="hero" style="padding:0;">
+    <div class="hero-copy">
+      <span class="eyebrow">Collection</span>
+      <h1 class="">{{ category.name }}</h1>
+      <p class="">{{ category.description }}</p>
+    </div>
+    <div class="hero-img">
+      <img *ngIf="category.imageUrl" [alt]="category.name" [src]="category.imageUrl">
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top: 60px; padding-bottom: 80px;">
+    
+    <div class="section-head">
+      <span class="eyebrow">Garlands in this collection</span>
+      <h2>{{ category.numberOfItems }} Garlands</h2>
+    </div>
+
+    <!-- Garlands Loading -->
+    <div *ngIf="loadingGarlands" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+      <div *ngFor="let i of [1,2,3]" style="background: #2B2926; border: 1px solid rgba(228,211,181,0.18); border-radius: 2px; height: 350px;"></div>
+    </div>
+
+    <!-- Garlands Error -->
+    <div *ngIf="garlandsError" style="color: #ffb4ab; padding: 20px; background: #93000a; border-radius: 2px;">
+      Failed to load garlands.
+    </div>
+
+    <!-- Garlands Grid -->
+    <div *ngIf="!loadingGarlands && !garlandsError && garlandsPage?.content?.length" class="craft-grid">
+      <div class="craft-card" *ngFor="let garland of garlandsPage?.content">
+        <div class="avail-indicator" *ngIf="garland.isAvailable">
+          <span class="dot"></span>Available
+        </div>
+        <div class="avail-indicator" style="color:var(--cream-dim)" *ngIf="!garland.isAvailable">
+          <span class="dot" style="background:var(--cream-dim)"></span>Unavailable
+        </div>
+        <div class="img">
+          <img [src]="garland.imageUrl" [alt]="garland.name">
+        </div>
+        <div class="body">
+          <h3>{{ garland.name }}</h3>
+          <p>{{ garland.description }}</p>
+          <div class="card-price-row">
+            <span class="price-val">₹{{ garland.price | number:'1.0-0' }}</span>
+            <a class="card-action-link" [routerLink]="['/garlands', garland.productCode]">Enquire →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loadingGarlands && !garlandsError && garlandsPage?.content?.length === 0" style="padding: 40px; text-align: center; color: #C9C2B4;">
+      No garlands available in this collection yet.
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="garlandsPage && garlandsPage.page.totalPages > 1" style="display: flex; justify-content: center; gap: 10px; margin-top: 40px; border-top: 1px solid rgba(228,211,181,0.08); padding-top: 20px;">
+      <button [disabled]="garlandsPage.page.number === 0" (click)="goToPage(currentPage - 1)" style="background: transparent; border: none; color: #C9AE85; cursor: pointer; padding: 5px 10px;">PREV</button>
+      <button *ngFor="let page of [].constructor(garlandsPage.page.totalPages); let i = index" 
+              (click)="goToPage(i)" 
+              [style.color]="i === currentPage ? '#F4EFE6' : '#7E776E'"
+              [style.borderBottom]="i === currentPage ? '1px solid #C9AE85' : 'none'"
+              style="background: transparent; border: none; cursor: pointer; padding: 5px 10px;">
+        {{ i + 1 }}
+      </button>
+      <button [disabled]="garlandsPage.page.number === garlandsPage.page.totalPages - 1" (click)="goToPage(currentPage + 1)" style="background: transparent; border: none; color: #C9AE85; cursor: pointer; padding: 5px 10px;">NEXT</button>
+    </div>
+  </div>
+</ng-container>

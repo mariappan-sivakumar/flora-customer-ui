@@ -1,0 +1,57 @@
+<div class="wrap" style="padding-top: 40px; padding-bottom: 40px;">
+  <div class="section-head">
+    <span class="eyebrow">Our Collections</span>
+    <h2>Explore by Category</h2>
+  </div>
+
+  <div style="margin-bottom: 30px;">
+    <input type="text" 
+           placeholder="Search collections..." 
+           [ngModel]="searchTerm" 
+           (input)="onSearch($event)" 
+           style="width: 100%; max-width: 400px; padding: 12px; background: #322F2A; border: 1px solid rgba(228,211,181,0.18); color: #F4EFE6; border-radius: 2px;">
+  </div>
+
+  <div *ngIf="loading" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+    <!-- Skeletons -->
+    <div *ngFor="let i of [1,2,3,4,5,6]" style="background: #2B2926; border: 1px solid rgba(228,211,181,0.18); border-radius: 2px; height: 300px;"></div>
+  </div>
+
+  <div *ngIf="error" style="color: #ffb4ab; padding: 20px; background: #93000a; border-radius: 2px;">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && categoriesPage?.content?.length === 0" style="padding: 40px; text-align: center; color: #C9C2B4;">
+    No collections found matching "{{ searchTerm }}".
+    <button (click)="searchTerm=''; onSearch($any({target: {value: ''}}))" style="display: block; margin: 20px auto; background: transparent; border: 1px solid #C9AE85; color: #E4D3B5; padding: 10px 20px; border-radius: 2px; cursor: pointer;">Reset Search</button>
+  </div>
+
+  <div *ngIf="!loading && !error && categoriesPage?.content?.length" class="craft-grid">
+    <div class="craft-card" *ngFor="let category of categoriesPage?.content">
+      <div class="img">
+        <img [src]="category.imageUrl" [alt]="category.name">
+      </div>
+      <div class="body">
+        <h3>{{ category.name }}</h3>
+        <p>{{ category.description }}</p>
+        <div class="card-price-row">
+          <span style="font-size: 0.9rem; color: #C9C2B4;">{{ category.numberOfItems }} Garlands</span>
+          <a class="card-action-link" [routerLink]="['/collections', category.name]">View Collection →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="categoriesPage && categoriesPage.page.totalPages > 1" style="display: flex; justify-content: center; gap: 10px; margin-top: 40px; border-top: 1px solid rgba(228,211,181,0.08); border-bottom: 1px solid rgba(228,211,181,0.08); padding: 10px 0;">
+    <button [disabled]="categoriesPage.page.number === 0" (click)="goToPage(currentPage - 1)" style="background: transparent; border: none; color: #C9AE85; cursor: pointer; padding: 5px 10px;">PREV</button>
+    <button *ngFor="let page of [].constructor(categoriesPage.page.totalPages); let i = index" 
+            (click)="goToPage(i)" 
+            [style.color]="i === currentPage ? '#F4EFE6' : '#7E776E'"
+            [style.borderBottom]="i === currentPage ? '1px solid #C9AE85' : 'none'"
+            style="background: transparent; border: none; cursor: pointer; padding: 5px 10px;">
+      {{ i + 1 }}
+    </button>
+    <button [disabled]="categoriesPage.page.number === categoriesPage.page.totalPages - 1" (click)="goToPage(currentPage + 1)" style="background: transparent; border: none; color: #C9AE85; cursor: pointer; padding: 5px 10px;">NEXT</button>
+  </div>
+</div>

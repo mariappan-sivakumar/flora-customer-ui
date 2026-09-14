@@ -1,0 +1,252 @@
+<main class="w-full pt-10 pb-20 bg-surface min-h-screen">
+  <div class="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
+    
+    <!-- 1. PAGE HEADER -->
+    <div class="flex flex-col gap-space-sm mb-space-2xl max-w-4xl">
+      <div class="flex items-center gap-space-sm">
+        <span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+        <span class="font-eyebrow-sm text-eyebrow-sm text-primary tracking-[0.22em] uppercase">COMPLETE FLORAL INVENTORY • HARVEST TO FLIGHT</span>
+      </div>
+      <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">All Garlands</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+        Browse our full catalog of ceremonial garlands, bridal adornments, temple offerings, and festive strings. Filter by collection, flower type, or search by name and product code.
+      </p>
+    </div>
+
+    <!-- 2. MAIN LAYOUT: Filter Sidebar + Products Canvas -->
+    <div class="flex flex-col lg:flex-row items-start gap-space-xl">
+      
+      <!-- LEFT FILTER PANEL -->
+      <aside class="w-full lg:w-72 shrink-0 bg-surface-container rounded-[2px] p-space-lg shadow-xl shadow-surface-container-lowest/60 mb-8 lg:mb-0">
+        
+        <!-- Filter Panel Top Header -->
+        <div class="flex items-center justify-between pb-space-md mb-space-md bg-surface-container-high/40 p-space-sm rounded-[2px]">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary text-[18px]">tune</span>
+            <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.22em] text-primary">FILTERS</span>
+          </div>
+          <button (click)="resetFilters()" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer" type="button">
+            Clear All
+          </button>
+        </div>
+
+        <!-- Search Input Box -->
+        <div class="mb-space-lg">
+          <label class="block font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.15em] text-secondary mb-space-xs">SPECIMEN / LOT CODE</label>
+          <div class="relative flex items-center bg-surface-container-high rounded-[2px] px-space-sm">
+            <span class="material-symbols-outlined text-outline text-[18px]">search</span>
+            <input class="w-full bg-transparent py-space-sm pl-space-xs pr-space-xs text-on-surface placeholder:text-outline font-body-md text-body-md focus:outline-none"
+                   placeholder="Search name or code (e.g. IF-0104)..."
+                   type="text"
+                   [(ngModel)]="searchTerm"
+                   (ngModelChange)="onFilterChange()">
+          </div>
+        </div>
+
+        <!-- Collection Filter Group -->
+        <div class="mb-space-lg pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
+          <div class="flex items-center justify-between mb-space-sm">
+            <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary">COLLECTION</span>
+            <span class="font-code-sm text-code-sm text-outline" *ngIf="categoriesList.length">{{ categoriesList.length }} CURATED</span>
+          </div>
+          <div class="flex flex-col gap-space-xs">
+            <label class="flex items-center justify-between cursor-pointer py-1 px-1.5 rounded-[2px] hover:bg-surface-container-high transition-colors">
+              <span class="flex items-center gap-space-sm">
+                <input type="radio" name="category" value="" [(ngModel)]="selectedCategory" (ngModelChange)="onFilterChange()" class="w-4 h-4 rounded-[2px] accent-primary-container bg-surface-container-highest cursor-pointer">
+                <span [class.text-on-surface]="selectedCategory === ''" [class.text-on-surface-variant]="selectedCategory !== ''" class="font-body-md text-body-md">All Collections</span>
+              </span>
+            </label>
+
+            <!-- Dynamic Categories from API -->
+            <label *ngFor="let cat of categoriesList" class="flex items-center justify-between cursor-pointer py-1 px-1.5 rounded-[2px] hover:bg-surface-container-high transition-colors">
+              <span class="flex items-center gap-space-sm">
+                <input type="radio" name="category" [value]="cat.name" [(ngModel)]="selectedCategory" (ngModelChange)="onFilterChange()" class="w-4 h-4 rounded-[2px] accent-primary-container bg-surface-container-highest cursor-pointer">
+                <span [class.text-on-surface]="selectedCategory === cat.name" [class.text-on-surface-variant]="selectedCategory !== cat.name" class="font-body-md text-body-md">{{ cat.name }}</span>
+              </span>
+              <span class="font-code-sm text-code-sm text-outline" *ngIf="cat.numberOfItems">({{ cat.numberOfItems }})</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Flower Variety Filter -->
+        <div class="mb-space-lg pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
+          <div class="flex items-center justify-between mb-space-sm">
+            <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary">FLOWER VARIETY</span>
+            <span class="material-symbols-outlined text-outline text-[16px]">local_florist</span>
+          </div>
+          <div class="flex flex-col gap-space-xs max-h-60 overflow-y-auto pr-1">
+            <label *ngFor="let flower of flowersList" class="flex items-center justify-between cursor-pointer py-1 px-1.5 rounded-[2px] hover:bg-surface-container-high transition-colors">
+              <span class="flex items-center gap-space-sm">
+                <input type="checkbox" [checked]="isFlowerSelected(flower)" (change)="toggleFlower(flower)" class="w-4 h-4 rounded-[2px] accent-primary-container bg-surface-container-highest cursor-pointer">
+                <span [class.text-on-surface]="isFlowerSelected(flower)" [class.text-on-surface-variant]="!isFlowerSelected(flower)" class="font-body-md text-body-md capitalize">{{ flower }}</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Availability Filter -->
+        <div class="mb-space-lg pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
+          <span class="block font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary mb-space-sm">LOGISTICS READINESS</span>
+          <div class="flex flex-col gap-space-xs">
+            <label class="flex items-center justify-between cursor-pointer py-1 px-1.5 rounded-[2px] hover:bg-surface-container-high transition-colors">
+              <span class="flex items-center gap-space-sm">
+                <input type="checkbox" [(ngModel)]="onlyAvailable" (ngModelChange)="onFilterChange()" class="w-4 h-4 rounded-[2px] accent-primary-container bg-surface-container-highest cursor-pointer">
+                <span class="font-body-md text-body-md text-on-surface">Immediate Flight Dispatch</span>
+              </span>
+              <span class="w-2 h-2 rounded-full bg-tertiary shrink-0 shadow-[0_0_8px_rgba(198,212,156,0.6)]"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
+          <div class="flex items-center justify-between mb-space-xs">
+            <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary">PRICE RANGE</span>
+            <span class="font-code-sm text-code-sm text-primary">INR (₹)</span>
+          </div>
+          <div class="flex items-center gap-2 mb-space-sm">
+            <input type="number" [(ngModel)]="minPrice" (ngModelChange)="onFilterChange()" placeholder="Min ₹" class="w-full bg-surface-container-high px-2 py-1 rounded text-on-surface text-body-md border border-outline-variant/30 focus:outline-none">
+            <span class="text-outline">-</span>
+            <input type="number" [(ngModel)]="maxPrice" (ngModelChange)="onFilterChange()" placeholder="Max ₹" class="w-full bg-surface-container-high px-2 py-1 rounded text-on-surface text-body-md border border-outline-variant/30 focus:outline-none">
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN PRODUCTS AREA -->
+      <div class="flex-1 flex flex-col w-full min-w-0">
+        
+        <!-- Active Filter Pill Bar + Controls -->
+        <div class="bg-surface-container-low p-space-md rounded-[2px] mb-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-md shadow-surface-container-lowest/40">
+          <div class="flex flex-wrap items-center gap-space-xs">
+            <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.12em] text-outline mr-space-xs">Active filters:</span>
+            
+            <span *ngIf="selectedCategory" (click)="removeCategoryFilter()" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-primary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
+              <span>Collection: {{ selectedCategory }}</span>
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </span>
+
+            <span *ngFor="let flower of selectedFlowers" (click)="removeFlowerFilter(flower)" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-primary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
+              <span class="capitalize">Flower: {{ flower }}</span>
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </span>
+
+            <span *ngIf="searchTerm" (click)="removeSearchFilter()" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-primary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
+              <span>Search: {{ searchTerm }}</span>
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </span>
+
+            <span *ngIf="onlyAvailable" (click)="removeAvailabilityFilter()" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-tertiary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
+              <span>Status: Available</span>
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </span>
+
+            <span *ngIf="!selectedCategory && selectedFlowers.size === 0 && !searchTerm && !onlyAvailable" class="font-code-sm text-code-sm text-outline italic">None</span>
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-space-lg shrink-0">
+            <span class="font-body-md text-body-md text-on-surface-variant font-medium">
+              Showing <strong class="text-on-surface">{{ garlandsPage?.page?.totalElements || 0 }}</strong> Garlands
+            </span>
+            <div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1.5 rounded-[2px]">
+              <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.12em] text-outline">Sort by:</span>
+              <select [value]="currentSortValue" (change)="onSortChange($event)" class="bg-transparent font-body-md text-body-md text-primary font-medium focus:outline-none cursor-pointer">
+                <option class="bg-surface-container text-on-surface" value="featured">Featured / Popularity</option>
+                <option class="bg-surface-container text-on-surface" value="price-asc">Price: Low to High</option>
+                <option class="bg-surface-container text-on-surface" value="price-desc">Price: High to Low</option>
+                <option class="bg-surface-container text-on-surface" value="harvest">Dawn Harvest Freshness</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter mb-space-2xl">
+          <div *ngFor="let i of [1,2,3,4,5,6]" class="bg-surface-container rounded-[2px] h-96 animate-pulse"></div>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="error" class="bg-error-container text-on-error-container p-space-lg rounded-[2px] mb-space-xl">
+          {{ error }}
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && !error && garlandsPage?.content?.length === 0" class="bg-surface-container p-space-2xl rounded-[2px] text-center mb-space-xl">
+          <h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs">No Garlands Found</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">Try adjusting your filters or search term to find what you're looking for.</p>
+          <button (click)="resetFilters()" class="btn btn-line">Reset All Filters</button>
+        </div>
+
+        <!-- 3-Column Garland Cards Grid -->
+        <div *ngIf="!loading && !error && garlandsPage?.content?.length" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter mb-space-2xl">
+          <article *ngFor="let garland of garlandsPage?.content" class="group bg-surface-container rounded-[2px] overflow-hidden flex flex-col justify-between shadow-lg shadow-surface-container-lowest/50 hover:bg-surface-container-high transition-all duration-300">
+            <div>
+              <div class="relative w-full h-80 overflow-hidden bg-surface-container-lowest">
+                <img [alt]="garland.name" [src]="garland.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-95 contrast-105">
+                
+                <!-- Category tag badge -->
+                <div class="absolute bottom-space-sm left-space-sm bg-surface-container-high/90 backdrop-blur-md px-space-sm py-0.5 rounded-[2px]">
+                  <span class="font-code-sm text-code-sm text-secondary uppercase tracking-wider">{{ (garland.materials && garland.materials.length) ? garland.materials[0] : 'GARLAND' }}</span>
+                </div>
+              </div>
+
+              <div class="p-space-lg">
+                <div class="flex items-center justify-between gap-2 mb-space-xs">
+                  <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-[0.2em]">{{ garland.productCode }}</span>
+                  <span *ngIf="garland.isAvailable" class="inline-flex items-center gap-1 bg-surface-container-highest px-space-sm py-0.5 rounded-[2px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0"></span>
+                    <span class="font-code-sm text-code-sm text-tertiary uppercase tracking-wider">Available</span>
+                  </span>
+                  <span *ngIf="!garland.isAvailable" class="inline-flex items-center gap-1 bg-surface-container-highest px-space-sm py-0.5 rounded-[2px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-outline shrink-0"></span>
+                    <span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">Unavailable</span>
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs leading-snug">
+                  {{ garland.name }}
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-space-md">
+                  {{ garland.description }}
+                </p>
+              </div>
+            </div>
+
+            <div class="p-space-lg pt-0">
+              <div class="bg-surface-container-low p-space-sm rounded-[2px] flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-code-sm text-code-sm text-outline uppercase">EXPORT BASE</span>
+                  <span class="font-headline-sm text-headline-sm text-primary font-medium">₹{{ garland.price | number:'1.0-0' }}</span>
+                </div>
+                <a [routerLink]="['/garlands', garland.productCode]" [attr.aria-label]="'View ' + garland.name + ' details'" class="w-9 h-9 rounded-full border border-primary-container/40 bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary flex items-center justify-center transition-all duration-300 shadow-sm group-hover:border-primary">
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. PAGINATION CONTROL -->
+        <div *ngIf="garlandsPage && garlandsPage.page.totalPages > 1" class="bg-surface-container p-space-md rounded-[2px] flex flex-col sm:flex-row items-center justify-between gap-space-md">
+          <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.15em] text-outline">
+            PAGE {{ currentPage + 1 }} OF {{ garlandsPage.page.totalPages }} <span class="text-secondary-fixed-dim ml-1">({{ garlandsPage.page.totalElements }} ARCHIVAL LOTS)</span>
+          </span>
+          <nav aria-label="Catalog Pagination" class="flex items-center gap-space-xs">
+            <button [disabled]="currentPage === 0" (click)="goToPage(currentPage - 1)" class="flex items-center gap-1 font-eyebrow-sm text-eyebrow-sm text-primary disabled:text-outline/50 uppercase tracking-[0.18em] px-space-sm py-1 transition-colors cursor-pointer disabled:cursor-not-allowed" type="button">
+              <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              <span>PREV</span>
+            </button>
+
+            <button *ngFor="let page of pagesArray" (click)="goToPage(page)" [class.bg-primary]="page === currentPage" [class.text-on-primary]="page === currentPage" [class.bg-surface-container-high]="page !== currentPage" [class.text-on-surface]="page !== currentPage" class="w-8 h-8 rounded-[2px] font-code-sm text-code-sm font-semibold flex items-center justify-center transition-colors" type="button">
+              {{ page + 1 }}
+            </button>
+
+            <button [disabled]="currentPage === garlandsPage.page.totalPages - 1" (click)="goToPage(currentPage + 1)" class="flex items-center gap-1 font-eyebrow-sm text-eyebrow-sm text-primary disabled:text-outline/50 uppercase tracking-[0.18em] px-space-sm py-1 transition-colors cursor-pointer disabled:cursor-not-allowed" type="button">
+              <span>NEXT</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
