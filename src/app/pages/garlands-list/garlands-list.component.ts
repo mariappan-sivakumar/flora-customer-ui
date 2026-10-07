@@ -51,14 +51,17 @@ export class GarlandsListComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.route.queryParams.subscribe(params => {
+      /* Commented out category filter from query params
       if (params['category']) {
         this.selectedCategory = params['category'];
       }
+      */
       if (params['search']) {
         this.searchTerm = params['search'];
       }
     });
 
+    /* Commented out flower & category list API calls for filters section
     this.flowerService.getFlowersList().subscribe({
       next: (flowers) => this.flowersList = flowers,
       error: () => this.flowersList = ['roses', 'jasmine', 'lotus', 'tuberose', 'marigold', 'chrysanthemum']
@@ -68,6 +71,7 @@ export class GarlandsListComponent implements OnInit, OnDestroy {
       next: (res) => this.categoriesList = res.content,
       error: () => this.categoriesList = []
     });
+    */
 
     this.loadGarlands();
 
@@ -147,8 +151,8 @@ export class GarlandsListComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.error = '';
     
+    /* Commented out filter values (uncomment to re-enable filter section)
     const flowersArr = Array.from(this.selectedFlowers);
-    
     this.garlandService.getGarlands(
       this.searchTerm,
       this.productCode,
@@ -160,11 +164,28 @@ export class GarlandsListComponent implements OnInit, OnDestroy {
       this.pageSize,
       this.sortBy,
       this.sortDirection
+    )
+    */
+
+    // Pass null for filter values (only search filter active)
+    this.garlandService.getGarlands(
+      this.searchTerm,
+      null, // productCode
+      null, // category
+      [],   // flower array
+      null, // minPrice
+      null, // maxPrice
+      this.currentPage,
+      this.pageSize,
+      this.sortBy,
+      this.sortDirection
     ).subscribe({
       next: (page) => {
+        /* Commented out availability filter check
         if (this.onlyAvailable && page && page.content) {
           page.content = page.content.filter(g => g.isAvailable);
         }
+        */
         this.garlandsPage = page;
         this.loading = false;
       },

@@ -19,7 +19,8 @@
       <!-- LEFT FILTER PANEL -->
       <aside class="w-full lg:w-72 shrink-0 bg-surface-container rounded-[2px] p-space-lg shadow-xl shadow-surface-container-lowest/60 mb-8 lg:mb-0">
         
-        <!-- Filter Panel Top Header -->
+        <!-- Filter Panel Top Header (Commented out) -->
+        <!--
         <div class="flex items-center justify-between pb-space-md mb-space-md bg-surface-container-high/40 p-space-sm rounded-[2px]">
           <div class="flex items-center gap-space-xs">
             <span class="material-symbols-outlined text-primary text-[18px]">tune</span>
@@ -29,8 +30,9 @@
             Clear All
           </button>
         </div>
+        -->
 
-        <!-- Search Input Box -->
+        <!-- Search Input Box (Active Filter) -->
         <div class="mb-space-lg">
           <label class="block font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.15em] text-secondary mb-space-xs">SPECIMEN / LOT CODE</label>
           <div class="relative flex items-center bg-surface-container-high rounded-[2px] px-space-sm">
@@ -43,7 +45,8 @@
           </div>
         </div>
 
-        <!-- Collection Filter Group -->
+        <!-- Collection Filter Group (Commented out - uncomment to re-enable filter) -->
+        <!--
         <div class="mb-space-lg pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
           <div class="flex items-center justify-between mb-space-sm">
             <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary">COLLECTION</span>
@@ -57,7 +60,6 @@
               </span>
             </label>
 
-            <!-- Dynamic Categories from API -->
             <label *ngFor="let cat of categoriesList" class="flex items-center justify-between cursor-pointer py-1 px-1.5 rounded-[2px] hover:bg-surface-container-high transition-colors">
               <span class="flex items-center gap-space-sm">
                 <input type="radio" name="category" [value]="cat.name" [(ngModel)]="selectedCategory" (ngModelChange)="onFilterChange()" class="w-4 h-4 rounded-[2px] accent-primary-container bg-surface-container-highest cursor-pointer">
@@ -67,8 +69,10 @@
             </label>
           </div>
         </div>
+        -->
 
-        <!-- Flower Variety Filter -->
+        <!-- Flower Variety Filter (Commented out - uncomment to re-enable filter) -->
+        <!--
         <div class="mb-space-lg pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
           <div class="flex items-center justify-between mb-space-sm">
             <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary">FLOWER VARIETY</span>
@@ -83,8 +87,10 @@
             </label>
           </div>
         </div>
+        -->
 
-        <!-- Availability Filter -->
+        <!-- Availability Filter (Commented out - uncomment to re-enable filter) -->
+        <!--
         <div class="mb-space-lg pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
           <span class="block font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary mb-space-sm">LOGISTICS READINESS</span>
           <div class="flex flex-col gap-space-xs">
@@ -97,8 +103,10 @@
             </label>
           </div>
         </div>
+        -->
 
         <!-- Price Range Filter -->
+        <!--
         <div class="pt-space-md bg-surface-container-low p-space-sm rounded-[2px]">
           <div class="flex items-center justify-between mb-space-xs">
             <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] text-secondary">PRICE RANGE</span>
@@ -110,6 +118,7 @@
             <input type="number" [(ngModel)]="maxPrice" (ngModelChange)="onFilterChange()" placeholder="Max ₹" class="w-full bg-surface-container-high px-2 py-1 rounded text-on-surface text-body-md border border-outline-variant/30 focus:outline-none">
           </div>
         </div>
+        -->
       </aside>
 
       <!-- MAIN PRODUCTS AREA -->
@@ -120,6 +129,7 @@
           <div class="flex flex-wrap items-center gap-space-xs">
             <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.12em] text-outline mr-space-xs">Active filters:</span>
             
+            <!-- Commented out Category, Flower, Availability filter pills
             <span *ngIf="selectedCategory" (click)="removeCategoryFilter()" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-primary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
               <span>Collection: {{ selectedCategory }}</span>
               <span class="material-symbols-outlined text-[14px]">close</span>
@@ -129,18 +139,21 @@
               <span class="capitalize">Flower: {{ flower }}</span>
               <span class="material-symbols-outlined text-[14px]">close</span>
             </span>
+            -->
 
             <span *ngIf="searchTerm" (click)="removeSearchFilter()" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-primary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
               <span>Search: {{ searchTerm }}</span>
               <span class="material-symbols-outlined text-[14px]">close</span>
             </span>
 
+            <!--
             <span *ngIf="onlyAvailable" (click)="removeAvailabilityFilter()" class="inline-flex items-center gap-space-xs bg-surface-container-highest text-tertiary font-eyebrow-sm text-eyebrow-sm px-space-sm py-1 rounded-[2px] transition-all hover:bg-surface-bright cursor-pointer">
               <span>Status: Available</span>
               <span class="material-symbols-outlined text-[14px]">close</span>
             </span>
+            -->
 
-            <span *ngIf="!selectedCategory && selectedFlowers.size === 0 && !searchTerm && !onlyAvailable" class="font-code-sm text-code-sm text-outline italic">None</span>
+            <span *ngIf="!searchTerm" class="font-code-sm text-code-sm text-outline italic">None</span>
           </div>
 
           <div class="flex items-center justify-between md:justify-end gap-space-lg shrink-0">
@@ -151,9 +164,9 @@
               <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.12em] text-outline">Sort by:</span>
               <select [value]="currentSortValue" (change)="onSortChange($event)" class="bg-transparent font-body-md text-body-md text-primary font-medium focus:outline-none cursor-pointer">
                 <option class="bg-surface-container text-on-surface" value="featured">Featured / Popularity</option>
-                <option class="bg-surface-container text-on-surface" value="price-asc">Price: Low to High</option>
-                <option class="bg-surface-container text-on-surface" value="price-desc">Price: High to Low</option>
-                <option class="bg-surface-container text-on-surface" value="harvest">Dawn Harvest Freshness</option>
+                <!-- <option class="bg-surface-container text-on-surface" value="price-asc">Price: Low to High</option> -->
+                <!-- <option class="bg-surface-container text-on-surface" value="price-desc">Price: High to Low</option> -->
+                <!-- <option class="bg-surface-container text-on-surface" value="harvest">Dawn Harvest Freshness</option> -->
               </select>
             </div>
           </div>
@@ -211,11 +224,13 @@
             </div>
 
             <div class="p-space-lg pt-0">
-              <div class="bg-surface-container-low p-space-sm rounded-[2px] flex items-center justify-between">
+              <div class="bg-surface-container-low p-space-sm rounded-[2px] flex items-center justify-end">
+                <!--
                 <div class="flex flex-col">
                   <span class="font-code-sm text-code-sm text-outline uppercase">EXPORT BASE</span>
                   <span class="font-headline-sm text-headline-sm text-primary font-medium">₹{{ garland.price | number:'1.0-0' }}</span>
                 </div>
+                -->
                 <a [routerLink]="['/garlands', garland.productCode]" [attr.aria-label]="'View ' + garland.name + ' details'" class="w-9 h-9 rounded-full border border-primary-container/40 bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary flex items-center justify-center transition-all duration-300 shadow-sm group-hover:border-primary">
                   <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                 </a>

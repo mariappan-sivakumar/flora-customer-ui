@@ -19,4 +19,11 @@ export class ContactComponent implements OnInit {
   ngOnInit(): void {
     this.company$ = this.companyService.getCompany();
   }
+
+  getWhatsAppUrl(company?: CompanyResponse | null): string {
+    const raw = company?.whatsapp || company?.phoneNumber || '919442188200';
+    const digits = raw.replace(/\D/g, '');
+    return `https://wa.me/${digits || '919442188200'}`;
+  }
 }
+

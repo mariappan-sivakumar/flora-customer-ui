@@ -12,11 +12,11 @@ export class GarlandService {
 
   getGarlands(
     search: string = '',
-    productCode: string = '',
-    category: string = '',
+    productCode: string | null = null,
+    category: string | null = null,
     flower: string[] = [],
-    minPrice?: number,
-    maxPrice?: number,
+    minPrice?: number | null,
+    maxPrice?: number | null,
     page: number = 0,
     size: number = 10,
     sortBy: string = 'name',
@@ -32,9 +32,11 @@ export class GarlandService {
     if (productCode) params = params.set('productCode', productCode);
     if (category) params = params.set('category', category);
     
-    flower.forEach(f => {
-      params = params.append('flower', f);
-    });
+    if (flower && flower.length > 0) {
+      flower.forEach(f => {
+        params = params.append('flower', f);
+      });
+    }
 
     if (minPrice !== undefined && minPrice !== null) params = params.set('minPrice', minPrice);
     if (maxPrice !== undefined && maxPrice !== null) params = params.set('maxPrice', maxPrice);

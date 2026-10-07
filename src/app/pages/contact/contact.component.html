@@ -1,45 +1,264 @@
-<section class="hero" style="padding:0;">
-  <div class="hero-copy">
-    <span class="eyebrow">Contact Us</span>
-    <h1 class="">Let's discuss your floral needs</h1>
-    <p class="">Reach out to us for bridal sets, temple garlands, or bulk exports.</p>
-  </div>
-  <div class="hero-img">
-    <div style="width: 100%; height: 100%; background: #2B2926; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px;">
-      <span class="eyebrow" style="color: #F4EFE6;">Map Placeholder</span>
-      <a href="https://maps.app.goo.gl/CfLM9LdnJeyNQ1zU8" target="_blank" class="btn btn-solid">Open in Google Maps</a>
-    </div>
-  </div>
-</section>
+<main class="w-full pt-10 pb-20 bg-surface min-h-screen">
+  <div class="flex flex-col w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12">
 
-<ng-container *ngIf="company$ | async as company">
-  <div class="wrap split" style="padding-top: 80px; padding-bottom: 80px;">
-    <div class="split-text">
-      <div style="margin-bottom: 40px;">
-        <span class="eyebrow" style="display: block; margin-bottom: 12px;">Our Farm & Studio</span>
-        <h2 style="margin-bottom: 16px;">Imai Flora Floriculture Collective</h2>
-        <p style="font-size: 1.1rem; max-width: 400px; line-height: 1.6;">{{ company.address }}</p>
+    <!-- Streamlined Header -->
+    <header class="flex flex-col max-w-2xl mb-space-2xl">
+      <div class="flex items-center gap-space-sm mb-space-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+        <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.22em] text-primary">Direct from Our Hosur
+          Nurseries</span>
       </div>
+      <h1 class="font-display-lg text-display-lg text-on-surface mb-space-md leading-[1.1]">
+        Contact Us
+      </h1>
+      <p class="font-body-xl text-body-xl text-on-surface-variant leading-relaxed">
+        Connect directly with our collective for inquiries, bridal consignments, and export logistics.
+      </p>
+    </header>
 
-      <div style="margin-bottom: 40px;">
-        <span class="eyebrow" style="display: block; margin-bottom: 12px;">Email Us</span>
-        <a [href]="'mailto:' + company.emailId" style="font-size: 1.2rem; color: #E4D3B5;">{{ company.emailId }}</a>
-      </div>
+    <ng-container *ngIf="company$ | async as company; else fallbackCompany">
+      <!-- Streamlined Two-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-gutter items-start">
 
-      <div>
-        <span class="eyebrow" style="display: block; margin-bottom: 12px;">Call or WhatsApp</span>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <a [href]="'tel:' + company.phoneNumber" style="font-size: 1.2rem; color: #E4D3B5;">{{ company.phoneNumber }}</a>
-          <a [href]="'https://wa.me/' + company.whatsapp.replace('+', '')" target="_blank" class="btn btn-line" style="display: inline-flex; width: fit-content; margin-top: 10px;">Chat on WhatsApp</a>
+        <!-- Left Column: Contact Details (Address, Email, Phone, WhatsApp) -->
+        <div class="lg:col-span-5 flex flex-col gap-space-lg">
+
+          <!-- Address Card -->
+          <div class="bg-surface-container p-space-xl rounded-[2px] shadow-lg flex flex-col gap-space-md">
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]">location_on</span>
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">Address</span>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Imai Flora Floriculture Collective
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  {{ company.address || 'Survey No. 142/3, Thally Road, Hosur Floriculture SEZ, Krishnagiri Dist., Tamil
+                  Nadu 635109, India' }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone & Email Card -->
+          <div class="bg-surface-container p-space-xl rounded-[2px] shadow-lg flex flex-col gap-space-lg">
+            <!-- Phone Number -->
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]">call</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">Phone
+                  Number</span>
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors"
+                  [href]="'tel:' + (company.phoneNumber || '+919442188200')">
+                  {{ company.phoneNumber || '+91 94421 88200' }}
+                </a>
+              </div>
+            </div>
+            <div class="w-full border-t border-outline-variant/30"></div>
+            <!-- Email -->
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]">mail</span>
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">Email</span>
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors break-all"
+                  [href]="'mailto:' + (company.emailId || 'exports@imaiflora.com')">
+                  {{ company.emailId || 'exports&#64;imaiflora.com' }}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Action Card -->
+          <div class="bg-surface-container p-space-xl rounded-[2px] shadow-lg flex flex-col gap-space-md">
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                </svg>
+              </div>
+              <div class="flex flex-col flex-1">
+                <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">WhatsApp
+                  Number</span>
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors"
+                  [href]="getWhatsAppUrl(company)" target="_blank" rel="noopener noreferrer">
+                  {{ company.whatsapp || company.phoneNumber || '+91 94421 88200' }}
+                </a>
+              </div>
+            </div>
+            <a class="mt-space-xs flex items-center justify-center gap-space-sm w-full py-3.5 px-space-lg bg-primary hover:bg-primary-fixed text-on-primary font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] font-semibold transition-all duration-300 rounded-[2px] shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
+              [href]="getWhatsAppUrl(company)" target="_blank" rel="noopener noreferrer">
+              <span>Chat on WhatsApp</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+
         </div>
+
+        <!-- Right Column: Google Map Location -->
+        <div class="lg:col-span-7 flex flex-col gap-space-md">
+          <div
+            class="bg-surface-container p-space-md rounded-[2px] shadow-xl overflow-hidden flex flex-col gap-space-md">
+            <div class="flex items-center justify-between px-space-sm pt-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider">Google Map
+                  Location</span>
+              </div>
+              <span class="font-code-sm text-code-sm text-on-surface-variant">Hosur, Tamil Nadu</span>
+            </div>
+            <!-- Interactive Google Map Embed -->
+            <div
+              class="relative w-full h-[460px] rounded-[2px] overflow-hidden border border-outline-variant/30 bg-surface-container-high">
+              <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.562062543457!2d77.8305199!3d12.7419678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae71b2531df3dd%3A0x4342c27189f03b4f!2sImai%20Flora!5e0!3m2!1sen!2sus!4v1789390404612!5m2!1sen!2sus"
+                title="Imai Flora Floriculture Collective Hosur Location Map">
+              </iframe>
+            </div>
+            <!-- Location Card Footer Note -->
+            <div class="flex items-center justify-between px-space-sm pb-space-xs text-on-surface-variant">
+              <!-- <p class="font-body-md text-body-md text-on-surface">
+                Hosur Floriculture SEZ, Krishnagiri District, Tamil Nadu 635109
+              </p>
+              <a class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider hover:underline flex items-center gap-1 shrink-0 ml-space-md"
+                href="https://www.google.com/maps/place/Imai+Flora/@12.7419678,77.8305199,17z" target="_blank"
+                rel="noopener noreferrer">
+                <span>Open in Maps</span>
+                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              </a> -->
+            </div>
+          </div>
+        </div>
+
       </div>
-    </div>
-    
-    <!-- No Contact form since backend doesn't exist for it. Left empty or add an image. -->
-    <div class="split-imgs">
-      <div style="aspect-ratio: 4/5; background: #2B2926; border: 1px solid rgba(228,211,181,0.18); border-radius: 2px;">
-        <img *ngIf="company.imageUrl" [src]="company.imageUrl" [alt]="company.name" style="width: 100%; height: 100%; object-fit: cover;">
+    </ng-container>
+
+    <!-- Fallback Template when loading -->
+    <ng-template #fallbackCompany>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-gutter items-start">
+
+        <div class="lg:col-span-5 flex flex-col gap-space-lg">
+          <div class="bg-surface-container p-space-xl rounded-[2px] shadow-lg flex flex-col gap-space-md">
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]">location_on</span>
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">Address</span>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Imai Flora Floriculture Collective
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Survey No. 142/3, Thally Road, Hosur Floriculture SEZ, Krishnagiri Dist., Tamil Nadu 635109, India
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container p-space-xl rounded-[2px] shadow-lg flex flex-col gap-space-lg">
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]">call</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">Phone
+                  Number</span>
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors"
+                  href="tel:+919442188200">
+                  +91 94421 88200
+                </a>
+              </div>
+            </div>
+            <div class="w-full border-t border-outline-variant/30"></div>
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]">mail</span>
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">Email</span>
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors break-all"
+                  href="mailto:exports&#64;imaiflora.com">
+                  exports&#64;imaiflora.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container p-space-xl rounded-[2px] shadow-lg flex flex-col gap-space-md">
+            <div class="flex items-start gap-space-md">
+              <div
+                class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                </svg>
+              </div>
+              <div class="flex flex-col flex-1">
+                <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">WhatsApp
+                  Number</span>
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors"
+                  href="https://wa.me/919442188200" target="_blank" rel="noopener noreferrer">
+                  +91 94421 88200
+                </a>
+              </div>
+            </div>
+            <a class="mt-space-xs flex items-center justify-center gap-space-sm w-full py-3.5 px-space-lg bg-primary hover:bg-primary-fixed text-on-primary font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] font-semibold transition-all duration-300 rounded-[2px] shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
+              href="https://wa.me/919442188200" target="_blank" rel="noopener noreferrer">
+              <span>Chat on WhatsApp</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col gap-space-md">
+          <div
+            class="bg-surface-container p-space-md rounded-[2px] shadow-xl overflow-hidden flex flex-col gap-space-md">
+            <div class="flex items-center justify-between px-space-sm pt-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider">Google Map
+                  Location</span>
+              </div>
+              <span class="font-code-sm text-code-sm text-on-surface-variant">Hosur, Tamil Nadu</span>
+            </div>
+            <div
+              class="relative w-full h-[460px] rounded-[2px] overflow-hidden border border-outline-variant/30 bg-surface-container-high">
+              <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.562062543457!2d77.8305199!3d12.7419678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae71b2531df3dd%3A0x4342c27189f03b4f!2sImai%20Flora!5e0!3m2!1sen!2sus!4v1789390404612!5m2!1sen!2sus"
+                title="Imai Flora Floriculture Collective Hosur Location Map">
+              </iframe>
+            </div>
+            <div class="flex items-center justify-between px-space-sm pb-space-xs text-on-surface-variant">
+              <!-- <p class="font-body-md text-body-md text-on-surface">
+                Hosur Floriculture SEZ, Krishnagiri District, Tamil Nadu 635109
+              </p>
+              <a class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider hover:underline flex items-center gap-1 shrink-0 ml-space-md"
+                href="https://www.google.com/maps/place/Imai+Flora/@12.7419678,77.8305199,17z" target="_blank"
+                rel="noopener noreferrer">
+                <span>Open in Maps</span>
+                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              </a>  -->
+            </div>
+          </div>
+        </div>
+
       </div>
-    </div>
+    </ng-template>
+
   </div>
-</ng-container>
+</main>
