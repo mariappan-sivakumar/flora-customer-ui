@@ -1,0 +1,129 @@
+/* ==========================================================================
+   IMAI FLORA THEME SYSTEM
+   Botanical Heritage (Light - Default) & Charcoal/Gold (Dark - Alternative)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Botanical Heritage (Light Palette - Default) */
+  --bg: #FAF8F5;
+  --bg-band: #F5F1EA;
+  --bg-band-2: #EFEAE1;
+  --surface: #FFFFFF;
+  --surface-alt: #F9F6F0;
+  --rule: #E2D9CC;
+  --rule-strong: #D4C5B0;
+  --text-strong: #1C1A18;
+  --text-body: #2B2825;
+  --text-muted: #665F58;
+  --text-subtle: #7A726A;
+  --gold: #A68246;
+  --gold-hover: #B5935A;
+  --gold-text: #76571F;
+  --on-gold: #FFFFFF;
+  --sage: #65734E;
+  --sage-tint: rgba(101, 115, 78, 0.10);
+  --blush: #C98E7D;
+  --overlay-tag-bg: rgba(250, 248, 245, 0.88);
+  --nav-bg: rgba(250, 248, 245, 0.88);
+  --shadow-lift: 0 12px 36px -8px rgba(43, 40, 37, 0.06);
+  --shadow-gold-glow: 0 4px 16px rgba(166, 130, 70, 0.20);
+  --error: #BA1A1A;
+  --error-bg: rgba(186, 26, 26, 0.08);
+  --error-text: #BA1A1A;
+  --sage-glow: 0 0 8px rgba(101, 115, 78, 0.40);
+
+  /* Overlay and contrast tokens */
+  --pure-white: #FFFFFF;
+  --pure-black: #000000;
+  --overlay-scrim: rgba(0, 0, 0, 0.45);
+
+  /* Typography */
+  --font-display: 'Noto Serif', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Max width */
+  --maxw: 1240px;
+
+  /* Legacy aliases for backward compatibility */
+  --bg-2: var(--bg-band);
+  --panel: var(--surface);
+  --panel-2: var(--surface-alt);
+  --gold-soft: var(--gold-hover);
+  --cream: var(--text-strong);
+  --cream-dim: var(--text-body);
+  --pink: var(--blush);
+
+  /* Modal tokens */
+  --modal-scrim: rgba(28, 26, 24, 0.55);
+  --modal-input-bg: var(--surface-alt);
+  --modal-shadow: 0 20px 48px rgba(43, 40, 37, 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Charcoal & Gold (Dark Palette - Alternative) */
+  --bg: #211F1D;
+  --bg-band: #2B2926;
+  --bg-band-2: #322F2A;
+  --surface: #322F2A;
+  --surface-alt: #3A3631;
+  --rule: rgba(228, 211, 181, 0.18);
+  --rule-strong: rgba(228, 211, 181, 0.32);
+  --text-strong: #F4EFE6;
+  --text-body: #C9C2B4;
+  --text-muted: #C9C2B4;
+  --text-subtle: #9C9488;
+  --gold: #C9AE85;
+  --gold-hover: #E4D3B5;
+  --gold-text: #C9AE85;
+  --on-gold: #211F1D;
+  --sage: #93A06D;
+  --sage-tint: rgba(147, 160, 109, 0.14);
+  --blush: #D98FA5;
+  --overlay-tag-bg: rgba(33, 31, 29, 0.78);
+  --nav-bg: rgba(33, 31, 29, 0.88);
+  --shadow-lift: none;
+  --shadow-gold-glow: none;
+  --error: #F2B8B5;
+  --error-bg: rgba(147, 0, 10, 0.80);
+  --error-text: #FFB4AB;
+  --sage-glow: 0 0 8px rgba(147, 160, 109, 0.60);
+
+  /* Overlay and contrast tokens */
+  --pure-white: #FFFFFF;
+  --pure-black: #000000;
+  --overlay-scrim: rgba(0, 0, 0, 0.65);
+
+  /* Typography */
+  --font-display: 'Noto Serif', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Legacy aliases for backward compatibility */
+  --bg-2: var(--bg-band);
+  --panel: var(--surface);
+  --panel-2: var(--surface-alt);
+  --gold-soft: var(--gold-hover);
+  --cream: var(--text-strong);
+  --cream-dim: var(--text-body);
+  --pink: var(--blush);
+
+  /* Modal tokens */
+  --modal-scrim: rgba(33, 31, 29, 0.78);
+  --modal-input-bg: var(--bg-band);
+  --modal-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Smooth transition for theming */
+*, *::before, *::after {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, fill 200ms ease, stroke 200ms ease;
+}
+
+/* Disable transitions under prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}

@@ -1,6 +1,7 @@
-<header class="site-nav">
+<header class="site-nav" [class.is-scrolled]="isScrolled">
   <div class="nav-inner">
-    <a class="brand" routerLink="/">
+    <!-- Brand -->
+    <a class="brand" routerLink="/" (click)="closeDrawer()">
       <ng-container *ngIf="company$ | async as company; else defaultLogo">
         <img *ngIf="company.imageUrl" [alt]="company.name + ' Emblem'" class="brand-logo-img" [src]="company.imageUrl">
         <span class="brand-word"><b>{{ company.name.split(' ')[0] }}</b> {{ company.name.split(' ').slice(1).join(' ') }}</span>
@@ -9,11 +10,145 @@
         <span class="brand-word"><b>Imai</b> Flora</span>
       </ng-template>
     </a>
-    <nav class="links">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-      <a routerLink="/collections" routerLinkActive="active">Collection</a>
-      <a routerLink="/garlands" routerLinkActive="active">Product</a>
-      <a routerLink="/contact" routerLinkActive="active">Contact Us</a>
-    </nav>
+
+    <!-- Desktop & Mobile Controls Bar -->
+    <div class="nav-controls">
+      <!-- Desktop Navigation Links (Hidden on <=900px) -->
+      <nav class="links desktop-links" aria-label="Main Navigation">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+        <a routerLink="/collections" routerLinkActive="active">Collection</a>
+        <a routerLink="/garlands" routerLinkActive="active">Product</a>
+        <a routerLink="/contact" routerLinkActive="active">Contact Us</a>
+      </nav>
+
+      <!-- Right Action Controls (Enquire, Theme Toggle, Hamburger on mobile) -->
+      <div class="nav-actions">
+        <!-- Enquire Button -->
+        <button
+          type="button"
+          class="nav-cta"
+          (click)="openEnquiry()"
+          aria-label="Enquire">
+          <span class="nav-cta-text">Enquire</span>
+          <span class="material-symbols-outlined nav-cta-icon" aria-hidden="true">chat</span>
+        </button>
+
+        <!-- Existing Theme Toggle Component -->
+        <app-theme-toggle></app-theme-toggle>
+
+        <!-- Mobile Hamburger / Menu Button (Visible <=900px) -->
+        <button
+          #hamburgerBtn
+          type="button"
+          class="hamburger-btn"
+          (click)="toggleDrawer()"
+          [attr.aria-expanded]="isDrawerOpen"
+          aria-controls="mobile-sidebar-drawer"
+          aria-label="Toggle navigation menu">
+          <span class="hamburger-box" aria-hidden="true">
+            <span class="hamburger-inner" [class.is-active]="isDrawerOpen"></span>
+          </span>
+        </button>
+      </div>
+    </div>
   </div>
 </header>
+
+<!-- Mobile Sidebar Drawer Backdrop -->
+<div
+  class="drawer-backdrop"
+  [class.is-open]="isDrawerOpen"
+  (click)="closeDrawer()"
+  aria-hidden="true">
+</div>
+
+<!-- Mobile Left Sidebar Drawer -->
+<aside
+  #drawerEl
+  id="mobile-sidebar-drawer"
+  class="mobile-drawer"
+  [class.is-open]="isDrawerOpen"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile Navigation Drawer"
+  [attr.aria-hidden]="!isDrawerOpen"
+  [attr.inert]="!isDrawerOpen ? '' : null">
+  
+  <div class="drawer-inner">
+    <!-- Drawer Brand Header & Close Button -->
+    <div class="drawer-header">
+      <a class="brand" routerLink="/" (click)="closeDrawer()">
+        <ng-container *ngIf="company$ | async as company; else defaultDrawerLogo">
+          <img *ngIf="company.imageUrl" [alt]="company.name + ' Emblem'" class="brand-logo-img" [src]="company.imageUrl">
+          <span class="brand-word"><b>{{ company.name.split(' ')[0] }}</b> {{ company.name.split(' ').slice(1).join(' ') }}</span>
+        </ng-container>
+        <ng-template #defaultDrawerLogo>
+          <span class="brand-word"><b>Imai</b> Flora</span>
+        </ng-template>
+      </a>
+
+      <button
+        type="button"
+        class="drawer-close-btn"
+        (click)="closeDrawer()"
+        aria-label="Close navigation menu">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer Navigation Links -->
+    <nav class="drawer-nav" aria-label="Mobile Navigation Links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact: true}"
+        (click)="closeDrawer()"
+        class="drawer-link"
+        style="--step: 1;">
+        <span>Home</span>
+        <span class="material-symbols-outlined drawer-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a
+        routerLink="/collections"
+        routerLinkActive="active"
+        (click)="closeDrawer()"
+        class="drawer-link"
+        style="--step: 2;">
+        <span>Collections</span>
+        <span class="material-symbols-outlined drawer-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a
+        routerLink="/garlands"
+        routerLinkActive="active"
+        (click)="closeDrawer()"
+        class="drawer-link"
+        style="--step: 3;">
+        <span>Products</span>
+        <span class="material-symbols-outlined drawer-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a
+        routerLink="/contact"
+        routerLinkActive="active"
+        (click)="closeDrawer()"
+        class="drawer-link"
+        style="--step: 4;">
+        <span>Contact Us</span>
+        <span class="material-symbols-outlined drawer-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+    </nav>
+
+    <!-- Drawer Footer Enquire CTA -->
+    <div class="drawer-footer">
+      <button
+        type="button"
+        class="btn btn-solid drawer-cta-btn"
+        (click)="openEnquiry()">
+        <span>Enquire via WhatsApp</span>
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+      </button>
+    </div>
+  </div>
+</aside>

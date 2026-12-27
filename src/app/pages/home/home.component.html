@@ -1,66 +1,109 @@
-<ng-container *ngIf="company$ | async as company">
-  <!-- Hero Section -->
+<ng-container *ngIf="company$ | async as company; else heroSkeleton">
+  <!-- Hero Section (Slow zoom D, text stagger D, floating petals K) -->
   <section class="hero" style="padding:0;">
+    <!-- Floating Petals (K) -->
+    <div class="hero-petals-container" aria-hidden="true">
+      <span class="petal petal-1"></span>
+      <span class="petal petal-2"></span>
+      <span class="petal petal-3"></span>
+      <span class="petal petal-4"></span>
+      <span class="petal petal-5"></span>
+      <span class="petal petal-6"></span>
+      <span class="petal petal-7"></span>
+      <span class="petal petal-8"></span>
+      <span class="petal petal-9"></span>
+      <span class="petal petal-10"></span>
+    </div>
+
+    <!-- Hero Copy with staggered load entrance -->
     <div class="hero-copy">
       <span class="eyebrow">Hosur, Tamil Nadu · Est. on our own farm</span>
       <h1 *ngIf="company.heroTitle; else defaultHeroTitle">{{ company.heroTitle }}</h1>
       <ng-template #defaultHeroTitle>
         <h1>Grown by hand.<br><em>Strung</em> with care.</h1>
       </ng-template>
-      <p>{{ company.description || 'Imai Flora is a farmer-owned floral house outside Hosur, where every lotus bud, rose
-        and string of jasmine begins life in our own fields before it is hand-tied into garlands and bouquets — and
-        shipped to celebrations in more than 20 countries.' }}</p>
+      <p>{{ company.description || 'Imai Flora is a farmer-owned floral house outside Hosur, where every lotus bud, rose and string of jasmine begins life in our own fields before it is hand-tied into garlands and bouquets — and shipped to celebrations in more than 20 countries.' }}</p>
       <div class="hero-actions">
         <a class="btn btn-solid" routerLink="/garlands">View Our Garlands</a>
-        <a class="btn btn-line" routerLink="/contact">Talk to Us</a>
+        <button type="button" class="btn btn-line" (click)="openGeneralEnquiry()">Talk to Us</button>
       </div>
     </div>
+
+    <!-- Hero Image with Ken Burns slow zoom -->
     <div class="hero-img">
-      <img [alt]="(company.name || 'Imai Flora') + ' Hero'"
+      <img
+        [alt]="(company.name || 'Imai Flora') + ' Hero'"
         [src]="company.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
-      <!-- <span class="hero-tag">Lotus &amp; Jasmine Vow Garland</span> -->
     </div>
   </section>
 
-  <!-- Thread Motif Divider -->
-  <div class="thread">
+  <!-- Thread Motif Divider (Draws itself outward from center F) -->
+  <div class="thread" appReveal revealType="fade-in">
     <div class="thread-line">
       <span class="thread-bead">
         <span class="tulip">
           <svg fill="none" height="22" viewBox="0 0 40 56" width="16" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 6C16 6 13 10 13 15C13 20 16 24 20 26C24 24 27 20 27 15C27 10 24 6 20 6Z" stroke="#C9AE85"
-              stroke-width="1.6"></path>
-            <path d="M20 26V54" stroke="#C9AE85" stroke-width="1.6"></path>
+            <path d="M20 6C16 6 13 10 13 15C13 20 16 24 20 26C24 24 27 20 27 15C27 10 24 6 20 6Z" stroke="currentColor" stroke-width="1.6"></path>
+            <path d="M20 26V54" stroke="currentColor" stroke-width="1.6"></path>
           </svg>
         </span>
       </span>
     </div>
   </div>
 
-  <!-- Metric Stat Band -->
+  <!-- From Soil to String Story Section with Overlapping Image Parallax (G) -->
+  <section class="soil-string-section">
+    <div class="wrap split">
+      <div class="split-imgs" appParallax>
+        <img
+          class="img-a"
+          alt="Artisan florists harvesting fresh blooms in Hosur highlands at dawn"
+          src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=900&q=80">
+        <img
+          class="img-b"
+          alt="Hand-braided ceremonial jasmine and rose garland"
+          src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=700&q=80">
+      </div>
+      <div class="split-text">
+        <span class="eyebrow" appReveal revealType="fade-up" [revealDelay]="0">From Soil to String</span>
+        <h2 appReveal revealType="fade-up" [revealDelay]="100" style="margin-top: 12px;">Generations of harvest.<br>Minutes from field to thread.</h2>
+        <p appReveal revealType="fade-up" [revealDelay]="200" style="margin-top: 18px;">
+          Rooted in the temperate red soil of Hosur, our blooms are gathered in the quiet hour before sunrise when petals retain their purest fragrance and highest moisture.
+        </p>
+        <p appReveal revealType="fade-up" [revealDelay]="300" style="margin-top: 14px;">
+          Within two hours of harvest, our master knotters hand-bind every individual stem using heritage double-loop techniques that endure long ceremonies and global flight dispatch.
+        </p>
+        <div appReveal revealType="fade-up" [revealDelay]="350" style="margin-top: 24px;">
+          <a routerLink="/collections" class="btn btn-line">Explore Our Heritage</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metric Stat Band (Animated Count-Up C) -->
   <div class="stat-band">
     <div class="wrap stats">
       <ng-container *ngIf="company.kpis && company.kpis.length; else defaultStats">
-        <div class="stat" *ngFor="let kpi of company.kpis">
-          <div class="num">{{ kpi.kpiValue }}</div>
+        <div class="stat" *ngFor="let kpi of company.kpis" appReveal revealType="fade-up">
+          <div class="num" [appCountUp]="kpi.kpiValue">{{ kpi.kpiValue }}</div>
           <div class="lbl">{{ kpi.kpiLabel }}</div>
         </div>
       </ng-container>
       <ng-template #defaultStats>
-        <div class="stat">
-          <div class="num">20+</div>
+        <div class="stat" appReveal revealType="fade-up" [revealDelay]="0">
+          <div class="num" appCountUp="20+">20+</div>
           <div class="lbl">Countries We Export To</div>
         </div>
-        <div class="stat">
-          <div class="num">100%</div>
+        <div class="stat" appReveal revealType="fade-up" [revealDelay]="100">
+          <div class="num" appCountUp="100%">100%</div>
           <div class="lbl">Own-Farm Sourced Blooms</div>
         </div>
-        <div class="stat">
-          <div class="num">Daily</div>
+        <div class="stat" appReveal revealType="fade-up" [revealDelay]="200">
+          <div class="num" appCountUp="Daily">Daily</div>
           <div class="lbl">Cut-to-Order Freshness</div>
         </div>
-        <div class="stat">
-          <div class="num">2 Gen</div>
+        <div class="stat" appReveal revealType="fade-up" [revealDelay]="300">
+          <div class="num" appCountUp="2 Gen">2 Gen</div>
           <div class="lbl">Of Craftsmanship</div>
         </div>
       </ng-template>
@@ -68,41 +111,85 @@
   </div>
 </ng-container>
 
+<!-- Fallback Hero & Stats Skeleton Loader (I) -->
+<ng-template #heroSkeleton>
+  <app-skeleton type="hero"></app-skeleton>
+  <app-skeleton type="stats"></app-skeleton>
+</ng-template>
+
 <!-- Best Sellers Section -->
 <section class="best-sellers-band">
   <div class="wrap">
+    <!-- Cascading Headings (A) -->
     <div class="section-head">
-      <span class="eyebrow">Customer Favourites</span>
-      <h2>Our Most-Loved Garlands</h2>
-      <p>The ceremonial signatures preferred by wedding planners, diaspora temples, and export curators worldwide.</p>
+      <span class="eyebrow" appReveal revealType="fade-up" [revealDelay]="0">Customer Favourites</span>
+      <h2 appReveal revealType="fade-up" [revealDelay]="100">Our Most-Loved Garlands</h2>
+      <p appReveal revealType="fade-up" [revealDelay]="200">The ceremonial signatures preferred by wedding planners, diaspora temples, and export curators worldwide.</p>
     </div>
-    <div class="best-seller-grid">
-      <ng-container *ngIf="featuredGarlands$ | async as garlands">
-        <div class="craft-card" *ngFor="let garland of garlands">
-          <span class="bestseller-badge">Best Seller</span>
-          <div class="avail-indicator" *ngIf="garland.isAvailable">
-            <span class="dot"></span>Available
-          </div>
-          <div class="avail-indicator" style="color:var(--cream-dim)" *ngIf="!garland.isAvailable">
-            <span class="dot" style="background:var(--cream-dim)"></span>Unavailable
-          </div>
-          <div class="img">
-            <img [alt]="garland.name"
-              [src]="garland.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
-          </div>
-          <div class="body">
-            <span class="eyebrow">{{ (garland.materials && garland.materials.length) ? garland.materials[0] : 'Garland'
-              }}</span>
-            <h3>{{ garland.name }}</h3>
-            <p>{{ garland.description }}</p>
-            <div class="card-price-row">
-              <!-- <span class="price-val">₹{{ garland.price | number:'1.0-0' }}</span> -->
-              <a class="card-action-link" [routerLink]="['/garlands', garland.productCode]">Enquire →</a>
+
+    <!-- Skeletons while featured garlands are loading -->
+    <ng-container *ngIf="featuredGarlands$ | async as garlands; else bestSellersSkeleton">
+      <div class="best-seller-grid" *ngIf="garlands.length > 0">
+        <!-- Whole Card Clickable Garland Card (Task 2, B, E) -->
+        <div
+          class="craft-card"
+          *ngFor="let garland of garlands; let i = index"
+          appReveal
+          revealType="fade-up"
+          [revealDelay]="(i % 6) * 100">
+          
+          <!-- Entire card link wrapper -->
+          <a
+            [routerLink]="['/garlands', garland.productCode]"
+            [attr.aria-label]="'View ' + garland.name + ' details'"
+            class="craft-card-link-wrapper">
+            <span class="bestseller-badge">Best Seller</span>
+            <div class="avail-indicator" *ngIf="garland.isAvailable">
+              <span class="dot"></span>Available
             </div>
+            <div class="avail-indicator" style="color:var(--text-subtle)" *ngIf="!garland.isAvailable">
+              <span class="dot" style="background:var(--text-subtle)"></span>Unavailable
+            </div>
+            <div class="img">
+              <img
+                [alt]="garland.name"
+                [src]="garland.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
+            </div>
+            <div class="body">
+              <span class="eyebrow">{{ (garland.materials && garland.materials.length) ? garland.materials[0] : 'Garland' }}</span>
+              <h3 class="card-title">{{ garland.name }}</h3>
+              <p>{{ garland.description }}</p>
+              <div class="card-price-row">
+                <span class="card-action-link">View Garland <span class="card-arrow" aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Separate Enquire button with stopPropagation (no nested anchor) -->
+          <div class="card-enquire-bar">
+            <button
+              type="button"
+              class="card-enquire-btn"
+              (click)="$event.stopPropagation(); openGarlandEnquiry(garland)">
+              <span>Enquire</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">chat</span>
+            </button>
           </div>
         </div>
-      </ng-container>
-    </div>
+      </div>
+
+      <!-- Friendly Empty State -->
+      <div *ngIf="garlands.length === 0" style="padding: 40px; text-align: center; color: var(--text-muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 2px;">
+        <p>Garlands are currently being refreshed from the harvest.</p>
+        <button (click)="openGeneralEnquiry()" class="btn btn-line" style="margin-top: 16px;">Send Custom Enquiry</button>
+      </div>
+    </ng-container>
+
+    <ng-template #bestSellersSkeleton>
+      <div class="best-seller-grid">
+        <app-skeleton *ngFor="let s of [1,2,3,4]" type="garland-card"></app-skeleton>
+      </div>
+    </ng-template>
   </div>
 </section>
 
@@ -110,36 +197,58 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Signature Craft</span>
-      <h2>Garlands made for the moment they're worn.</h2>
-      <p>Each design is built in layers — bud, petal and bead — so it holds its shape through hours of ceremony.</p>
+      <span class="eyebrow" appReveal revealType="fade-up" [revealDelay]="0">Signature Craft</span>
+      <h2 appReveal revealType="fade-up" [revealDelay]="100">Garlands made for the moment they're worn.</h2>
+      <p appReveal revealType="fade-up" [revealDelay]="200">Each design is built in layers — bud, petal and bead — so it holds its shape through hours of ceremony.</p>
     </div>
-    <div class="craft-grid">
-      <ng-container *ngIf="signatureCollections$ | async as collections">
-        <div class="craft-card" *ngFor="let collection of collections">
+
+    <ng-container *ngIf="signatureCollections$ | async as collections; else collectionsSkeleton">
+      <div class="craft-grid" *ngIf="collections.length > 0">
+        <!-- Whole Card Clickable Collection Card (Task 2, B, E) -->
+        <a
+          class="craft-card"
+          *ngFor="let collection of collections; let i = index"
+          [routerLink]="['/collections', collection.name]"
+          [attr.aria-label]="'View ' + collection.name + ' Collection'"
+          appReveal
+          revealType="fade-up"
+          [revealDelay]="(i % 6) * 100">
           <div class="img">
-            <img [alt]="collection.name"
+            <img
+              [alt]="collection.name"
               [src]="collection.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'">
           </div>
           <div class="body">
             <span class="eyebrow">Collection</span>
-            <h3>{{ collection.name }}</h3>
+            <h3 class="card-title">{{ collection.name }}</h3>
             <p>{{ collection.description }}</p>
-            <a class="card-action-link" [routerLink]="['/collections']" style="margin-top: 14px;">View Collection →</a>
+            <div class="card-price-row" style="margin-top: auto;">
+              <span class="card-action-link">View Collection <span class="card-arrow" aria-hidden="true">→</span></span>
+            </div>
           </div>
-        </div>
-      </ng-container>
-    </div>
+        </a>
+      </div>
+
+      <div *ngIf="collections.length === 0" style="padding: 40px; text-align: center; color: var(--text-muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 2px;">
+        <p>No collections found at this time.</p>
+      </div>
+    </ng-container>
+
+    <ng-template #collectionsSkeleton>
+      <div class="craft-grid">
+        <app-skeleton *ngFor="let s of [1,2,3]" type="collection-card"></app-skeleton>
+      </div>
+    </ng-template>
   </div>
 </section>
 
-<!-- CTA Band -->
+<!-- CTA Band with Cascading Scroll Reveal (A) -->
 <div class="cta-band">
-  <span class="eyebrow">Plan With Us</span>
-  <h2 style="margin-top:14px;">Have a date in mind? Let's grow toward it.</h2>
-  <p>Bridal sets, reception garlands, bulk export orders or daily pooja flowers — tell us the occasion.</p>
-  <div class="cta-row">
+  <span class="eyebrow" appReveal revealType="fade-up" [revealDelay]="0">Plan With Us</span>
+  <h2 style="margin-top:14px;" appReveal revealType="fade-up" [revealDelay]="100">Have a date in mind? Let's grow toward it.</h2>
+  <p appReveal revealType="fade-up" [revealDelay]="200">Bridal sets, reception garlands, bulk export orders or daily pooja flowers — tell us the occasion.</p>
+  <div class="cta-row" appReveal revealType="fade-up" [revealDelay]="300">
     <a class="btn btn-solid" routerLink="/collections">Browse Collections</a>
-    <a class="btn btn-line" routerLink="/contact">Contact Imai Flora</a>
+    <button type="button" class="btn btn-line" (click)="openGeneralEnquiry()">Contact Imai Flora</button>
   </div>
 </div>

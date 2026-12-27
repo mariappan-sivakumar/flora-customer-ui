@@ -99,7 +99,7 @@
                 <input type="checkbox" [(ngModel)]="onlyAvailable" (ngModelChange)="onFilterChange()" class="w-4 h-4 rounded-[2px] accent-primary-container bg-surface-container-highest cursor-pointer">
                 <span class="font-body-md text-body-md text-on-surface">Immediate Flight Dispatch</span>
               </span>
-              <span class="w-2 h-2 rounded-full bg-tertiary shrink-0 shadow-[0_0_8px_rgba(198,212,156,0.6)]"></span>
+              <span class="w-2 h-2 rounded-full bg-tertiary shrink-0 glow-sage"></span>
             </label>
           </div>
         </div>
@@ -172,9 +172,9 @@
           </div>
         </div>
 
-        <!-- Loading State -->
+        <!-- Loading State with Shimmer Skeletons (I) -->
         <div *ngIf="loading" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter mb-space-2xl">
-          <div *ngFor="let i of [1,2,3,4,5,6]" class="bg-surface-container rounded-[2px] h-96 animate-pulse"></div>
+          <app-skeleton *ngFor="let i of [1,2,3,4,5,6]" type="garland-card"></app-skeleton>
         </div>
 
         <!-- Error State -->
@@ -189,12 +189,26 @@
           <button (click)="resetFilters()" class="btn btn-line">Reset All Filters</button>
         </div>
 
-        <!-- 3-Column Garland Cards Grid -->
+        <!-- 3-Column Garland Cards Grid (Task 2 Whole-Card Clickable, B Card Stagger, E Hover Zoom) -->
         <div *ngIf="!loading && !error && garlandsPage?.content?.length" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter mb-space-2xl">
-          <article *ngFor="let garland of garlandsPage?.content" class="group bg-surface-container rounded-[2px] overflow-hidden flex flex-col justify-between shadow-lg shadow-surface-container-lowest/50 hover:bg-surface-container-high transition-all duration-300">
-            <div>
+          <article
+            *ngFor="let garland of garlandsPage?.content; let i = index"
+            class="craft-card group bg-surface-container rounded-[2px] overflow-hidden flex flex-col justify-between shadow-lg shadow-surface-container-lowest/50 hover:bg-surface-container-high transition-all duration-300 relative"
+            appReveal
+            revealType="fade-up"
+            [revealDelay]="(i % 6) * 100">
+            
+            <!-- Entire card clickable link -->
+            <a
+              [routerLink]="['/garlands', garland.productCode]"
+              [attr.aria-label]="'View ' + garland.name + ' details'"
+              class="flex-1 flex flex-col text-inherit no-underline cursor-pointer">
+              
               <div class="relative w-full h-80 overflow-hidden bg-surface-container-lowest">
-                <img [alt]="garland.name" [src]="garland.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-95 contrast-105">
+                <img
+                  [alt]="garland.name"
+                  [src]="garland.imageUrl || 'https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-95 contrast-105">
                 
                 <!-- Category tag badge -->
                 <div class="absolute bottom-space-sm left-space-sm bg-surface-container-high/90 backdrop-blur-md px-space-sm py-0.5 rounded-[2px]">
@@ -202,7 +216,7 @@
                 </div>
               </div>
 
-              <div class="p-space-lg">
+              <div class="p-space-lg flex-1 flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-space-xs">
                   <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-[0.2em]">{{ garland.productCode }}</span>
                   <span *ngIf="garland.isAvailable" class="inline-flex items-center gap-1 bg-surface-container-highest px-space-sm py-0.5 rounded-[2px]">
@@ -214,27 +228,39 @@
                     <span class="font-code-sm text-code-sm text-outline uppercase tracking-wider">Unavailable</span>
                   </span>
                 </div>
-                <h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs leading-snug">
+                <h3 class="card-title font-headline-md text-headline-md text-on-surface mb-space-xs leading-snug group-hover:text-primary transition-colors">
                   {{ garland.name }}
                 </h3>
                 <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-space-md">
                   {{ garland.description }}
                 </p>
               </div>
-            </div>
 
-            <div class="p-space-lg pt-0">
-              <div class="bg-surface-container-low p-space-sm rounded-[2px] flex items-center justify-end">
-                <!--
-                <div class="flex flex-col">
-                  <span class="font-code-sm text-code-sm text-outline uppercase">EXPORT BASE</span>
-                  <span class="font-headline-sm text-headline-sm text-primary font-medium">₹{{ garland.price | number:'1.0-0' }}</span>
+              <!-- Card Action Bar inside the link: pure visual arrow -->
+              <div class="p-space-lg pt-0 mt-auto">
+                <div class="bg-surface-container-low p-space-sm rounded-[2px] flex items-center justify-between">
+                  <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-[0.14em] font-semibold flex items-center gap-1.5">
+                    <span>View Details</span>
+                  </span>
+                  <span
+                    class="card-arrow-link w-9 h-9 rounded-full border border-primary-container/40 bg-surface-container-high text-primary flex items-center justify-center transition-all duration-300 shadow-sm group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary"
+                    aria-hidden="true">
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                  </span>
                 </div>
-                -->
-                <a [routerLink]="['/garlands', garland.productCode]" [attr.aria-label]="'View ' + garland.name + ' details'" class="w-9 h-9 rounded-full border border-primary-container/40 bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary flex items-center justify-center transition-all duration-300 shadow-sm group-hover:border-primary">
-                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-                </a>
               </div>
+            </a>
+
+            <!-- Dedicated Enquire button overlay with stopPropagation -->
+            <div class="absolute bottom-[22px] left-[24px] z-10">
+              <button
+                type="button"
+                (click)="$event.stopPropagation(); openGarlandEnquiry(garland)"
+                class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-[0.14em] font-semibold hover:text-primary-fixed transition-colors flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0"
+                aria-label="Enquire about this garland">
+                <span>Enquire</span>
+                <span class="material-symbols-outlined text-[16px]">chat</span>
+              </button>
             </div>
           </article>
         </div>

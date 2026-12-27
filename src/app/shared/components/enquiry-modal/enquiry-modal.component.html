@@ -1,0 +1,174 @@
+<!-- NEW: Standalone Enquiry Modal dialog markup -->
+<div
+  *ngIf="isOpen"
+  class="modal-backdrop"
+  (click)="onBackdropClick($event)"
+  aria-hidden="false"
+>
+  <div
+    #modalCard
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="enquiry-modal-title"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Modal Header -->
+    <header class="modal-header">
+      <div class="header-text">
+        <span class="eyebrow-text">WhatsApp Enquiry</span>
+        <h2 id="enquiry-modal-title" class="modal-title">
+          {{ context?.garlandName ? 'Enquire About This Garland' : 'Plan Your Floral Enquiry' }}
+        </h2>
+        <div *ngIf="context?.garlandName" class="product-badge">
+          <span class="product-name">{{ context?.garlandName }}</span>
+          <span class="product-code">({{ context?.productCode }})</span>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="close()"
+        aria-label="Close enquiry modal"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- Unavailable Notice (if company WhatsApp is missing) -->
+    <div
+      *ngIf="!hasCompanyNumber"
+      class="unavailable-alert"
+      role="alert"
+      aria-live="polite"
+    >
+      <span class="material-symbols-outlined alert-icon" aria-hidden="true">info</span>
+      <span>WhatsApp is currently unavailable. Please use email instead.</span>
+    </div>
+
+    <!-- Enquiry Form -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="modal-form">
+      <!-- 1. Event Name -->
+      <div class="form-group">
+        <label for="enquiry-event-name" class="form-label">
+          Event Name <span class="required-star">*</span>
+        </label>
+        <input
+          #eventNameInput
+          id="enquiry-event-name"
+          type="text"
+          formControlName="eventName"
+          placeholder="Wedding Ceremony"
+          class="form-input"
+          [class.input-invalid]="shouldShowError('eventName')"
+          [attr.aria-invalid]="shouldShowError('eventName')"
+          [attr.aria-describedby]="shouldShowError('eventName') ? 'eventNameError' : null"
+        />
+        <div
+          *ngIf="shouldShowError('eventName')"
+          id="eventNameError"
+          class="error-text"
+          aria-live="polite"
+        >
+          {{ getErrorMessage('eventName') }}
+        </div>
+      </div>
+
+      <!-- 2. Event Date -->
+      <div class="form-group">
+        <label for="enquiry-event-date" class="form-label">
+          Event Date <span class="required-star">*</span>
+        </label>
+        <input
+          id="enquiry-event-date"
+          type="date"
+          formControlName="eventDate"
+          [min]="minDate"
+          class="form-input date-input"
+          [class.input-invalid]="shouldShowError('eventDate')"
+          [attr.aria-invalid]="shouldShowError('eventDate')"
+          [attr.aria-describedby]="shouldShowError('eventDate') ? 'eventDateError' : null"
+        />
+        <div
+          *ngIf="shouldShowError('eventDate')"
+          id="eventDateError"
+          class="error-text"
+          aria-live="polite"
+        >
+          {{ getErrorMessage('eventDate') }}
+        </div>
+      </div>
+
+      <!-- 3. Event Location (City) -->
+      <div class="form-group">
+        <label for="enquiry-event-city" class="form-label">
+          Event Location (City) <span class="required-star">*</span>
+        </label>
+        <input
+          id="enquiry-event-city"
+          type="text"
+          formControlName="city"
+          placeholder="e.g. Chennai"
+          autocomplete="address-level2"
+          class="form-input"
+          [class.input-invalid]="shouldShowError('city')"
+          [attr.aria-invalid]="shouldShowError('city')"
+          [attr.aria-describedby]="shouldShowError('city') ? 'cityError' : null"
+        />
+        <div
+          *ngIf="shouldShowError('city')"
+          id="cityError"
+          class="error-text"
+          aria-live="polite"
+        >
+          {{ getErrorMessage('city') }}
+        </div>
+      </div>
+
+      <!-- 4. Your Phone Number -->
+      <div class="form-group">
+        <label for="enquiry-phone" class="form-label">
+          Your Phone Number <span class="required-star">*</span>
+        </label>
+        <input
+          id="enquiry-phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="+91 98765 43210"
+          autocomplete="tel"
+          class="form-input"
+          [class.input-invalid]="shouldShowError('phone')"
+          [attr.aria-invalid]="shouldShowError('phone')"
+          [attr.aria-describedby]="shouldShowError('phone') ? 'phoneError' : 'phoneHelper'"
+        />
+        <span id="phoneHelper" class="helper-text">We'll use this to call you back.</span>
+        <div
+          *ngIf="shouldShowError('phone')"
+          id="phoneError"
+          class="error-text"
+          aria-live="polite"
+        >
+          {{ getErrorMessage('phone') }}
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions">
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="close()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="form.invalid || !hasCompanyNumber"
+        >
+          Continue to WhatsApp
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

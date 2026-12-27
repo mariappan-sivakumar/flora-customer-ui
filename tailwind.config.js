@@ -6,56 +6,65 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: '#211F1D',
-        'bg-2': '#2B2926',
-        panel: '#322F2A',
-        'panel-2': '#3A3631',
-        gold: '#C9AE85',
-        'gold-soft': '#E4D3B5',
-        cream: '#F4EFE6',
-        'cream-dim': '#C9C2B4',
-        pink: '#D98FA5',
-        sage: '#93A06D',
-        rule: 'rgba(228,211,181,0.18)',
+        bg: 'var(--bg)',
+        'bg-2': 'var(--bg-band)',
+        'bg-band': 'var(--bg-band)',
+        'bg-band-2': 'var(--bg-band-2)',
+        panel: 'var(--surface)',
+        'panel-2': 'var(--surface-alt)',
+        gold: 'var(--gold)',
+        'gold-soft': 'var(--gold-hover)',
+        'gold-hover': 'var(--gold-hover)',
+        'gold-text': 'var(--gold-text)',
+        'on-gold': 'var(--on-gold)',
+        cream: 'var(--text-strong)',
+        'cream-dim': 'var(--text-body)',
+        pink: 'var(--blush)',
+        blush: 'var(--blush)',
+        sage: 'var(--sage)',
+        'sage-tint': 'var(--sage-tint)',
+        rule: 'var(--rule)',
+        'rule-strong': 'var(--rule-strong)',
         canvas: {
-          default: '#211F1D'
+          default: 'var(--bg)'
         },
         surface: {
-          1: '#2B2926',
-          2: '#322F2A',
-          3: '#3A3631'
+          DEFAULT: 'var(--surface)',
+          1: 'var(--bg-band)',
+          2: 'var(--surface)',
+          3: 'var(--surface-alt)'
         },
         brand: {
-          primary: '#C9AE85',
-          highlight: '#E4D3B5'
+          primary: 'var(--gold)',
+          highlight: 'var(--gold-hover)'
         },
         text: {
-          primary: '#F4EFE6',
-          secondary: '#C9C2B4',
-          muted: '#7E776E'
+          primary: 'var(--text-strong)',
+          secondary: 'var(--text-body)',
+          muted: 'var(--text-muted)'
         },
         accent: {
-          flora: '#D98FA5',
-          foliage: '#93A06D'
+          flora: 'var(--blush)',
+          foliage: 'var(--sage)'
         },
         border: {
-          hairline: 'rgba(228, 211, 181, 0.18)',
-          'hairline-subtle': 'rgba(228, 211, 181, 0.08)'
+          hairline: 'var(--rule)',
+          'hairline-subtle': 'var(--rule)'
         }
       },
       fontFamily: {
         sans: ['"DM Sans"', 'sans-serif'],
         serif: ['"Noto Serif"', 'serif'],
-        display: ['"Fraunces"', 'serif'],
-        jost: ['"Jost"', 'sans-serif']
+        display: ['"Noto Serif"', 'serif'],
+        jost: ['"DM Sans"', 'sans-serif']
       },
       borderRadius: {
-        DEFAULT: '2px',
-        md: '2px',
-        lg: '2px',
-        xl: '2px',
-        '2xl': '2px',
-        '3xl': '2px',
+        DEFAULT: '0.25rem',
+        md: '0.25rem',
+        lg: '0.5rem',
+        xl: '0.5rem',
+        '2xl': '0.5rem',
+        '3xl': '0.5rem',
       }
     },
   },

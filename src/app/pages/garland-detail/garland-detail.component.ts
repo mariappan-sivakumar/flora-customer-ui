@@ -3,13 +3,17 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { GarlandService } from '../../core/services/garland.service';
 import { CompanyService } from '../../core/services/company.service';
+import { EnquiryModalService } from '../../core/services/enquiry-modal.service';
 import { GarlandResponse, CompanyResponse } from '../../core/models/api.models';
 import { Observable } from 'rxjs';
+
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 @Component({
   selector: 'app-garland-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, RevealDirective, SkeletonComponent],
   templateUrl: './garland-detail.component.html',
   styleUrl: './garland-detail.component.css'
 })
@@ -23,7 +27,8 @@ export class GarlandDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private garlandService: GarlandService,
-    private companyService: CompanyService
+    private companyService: CompanyService,
+    private enquiryModal: EnquiryModalService
   ) {}
 
   ngOnInit(): void {
@@ -48,10 +53,21 @@ export class GarlandDetailComponent implements OnInit {
         this.garland = g;
         this.loading = false;
       },
-      error: (err) => {
+      error: () => {
         this.error = true;
         this.loading = false;
       }
     });
+  }
+
+  openEnquiry(): void {
+    if (this.garland) {
+      this.enquiryModal.open({
+        garlandName: this.garland.name,
+        productCode: this.garland.productCode
+      });
+    } else {
+      this.enquiryModal.open();
+    }
   }
 }

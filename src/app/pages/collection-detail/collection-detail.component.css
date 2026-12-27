@@ -1,1 +1,46 @@
-/* component css */
+.craft-card-link-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.card-enquire-bar {
+  padding: 0 22px 18px;
+  display: flex;
+  justify-content: flex-end;
+  background: transparent;
+}
+
+.card-enquire-btn {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 180ms ease;
+  position: relative;
+  z-index: 5;
+}
+
+.card-enquire-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--on-gold);
+}
+
+.card-enquire-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

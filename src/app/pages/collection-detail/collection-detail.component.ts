@@ -3,12 +3,16 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { CategoryService } from '../../core/services/category.service';
 import { GarlandService } from '../../core/services/garland.service';
+import { EnquiryModalService } from '../../core/services/enquiry-modal.service';
 import { CategoryResponse, GarlandResponse, PagedResult } from '../../core/models/api.models';
+
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 @Component({
   selector: 'app-collection-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, RevealDirective, SkeletonComponent],
   templateUrl: './collection-detail.component.html',
   styleUrl: './collection-detail.component.css'
 })
@@ -25,7 +29,8 @@ export class CollectionDetailComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private categoryService: CategoryService,
-    private garlandService: GarlandService
+    private garlandService: GarlandService,
+    private enquiryModal: EnquiryModalService
   ) {}
 
   ngOnInit(): void {
@@ -77,5 +82,12 @@ export class CollectionDetailComponent implements OnInit {
       this.currentPage = page;
       this.loadGarlands();
     }
+  }
+
+  openGarlandEnquiry(garland: GarlandResponse): void {
+    this.enquiryModal.open({
+      garlandName: garland.name,
+      productCode: garland.productCode
+    });
   }
 }

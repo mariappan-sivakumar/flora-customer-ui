@@ -1,3 +1,4 @@
+// CHANGED: Injected EnquiryModalService to handle garland card enquiry modal triggers
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
@@ -5,13 +6,17 @@ import { FormsModule } from '@angular/forms';
 import { GarlandService } from '../../core/services/garland.service';
 import { FlowerService } from '../../core/services/flower.service';
 import { CategoryService } from '../../core/services/category.service';
+import { EnquiryModalService } from '../../core/services/enquiry-modal.service';
 import { GarlandResponse, CategoryResponse, PagedResult } from '../../core/models/api.models';
 import { Subject, takeUntil, debounceTime } from 'rxjs';
+
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
 
 @Component({
   selector: 'app-garlands-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, RevealDirective, SkeletonComponent],
   templateUrl: './garlands-list.component.html',
   styleUrl: './garlands-list.component.css'
 })
@@ -46,7 +51,8 @@ export class GarlandsListComponent implements OnInit, OnDestroy {
     private garlandService: GarlandService,
     private flowerService: FlowerService,
     private categoryService: CategoryService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private enquiryModal: EnquiryModalService
   ) {}
 
   ngOnInit(): void {
@@ -221,9 +227,17 @@ export class GarlandsListComponent implements OnInit, OnDestroy {
     this.onFilterChange();
   }
 
+  openGarlandEnquiry(garland: GarlandResponse): void {
+    this.enquiryModal.open({
+      garlandName: garland.name,
+      productCode: garland.productCode
+    });
+  }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 }
+
 

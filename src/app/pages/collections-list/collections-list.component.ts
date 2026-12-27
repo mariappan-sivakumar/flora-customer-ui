@@ -6,10 +6,13 @@ import { CategoryService } from '../../core/services/category.service';
 import { CategoryResponse, PagedResult } from '../../core/models/api.models';
 import { Subject, takeUntil, debounceTime, distinctUntilChanged } from 'rxjs';
 
+import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
+
 @Component({
   selector: 'app-collections-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, RevealDirective, SkeletonComponent],
   templateUrl: './collections-list.component.html',
   styleUrl: './collections-list.component.css'
 })

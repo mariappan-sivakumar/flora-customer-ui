@@ -3,22 +3,22 @@
 
     <!-- Streamlined Header -->
     <header class="flex flex-col max-w-2xl mb-space-2xl">
-      <div class="flex items-center gap-space-sm mb-space-sm">
+      <div class="flex items-center gap-space-sm mb-space-sm" appReveal revealType="fade-up" [revealDelay]="0">
         <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
         <span class="font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.22em] text-primary">Direct from Our Hosur
           Nurseries</span>
       </div>
-      <h1 class="font-display-lg text-display-lg text-on-surface mb-space-md leading-[1.1]">
+      <h1 class="font-display-lg text-display-lg text-on-surface mb-space-md leading-[1.1]" appReveal revealType="fade-up" [revealDelay]="100">
         Contact Us
       </h1>
-      <p class="font-body-xl text-body-xl text-on-surface-variant leading-relaxed">
+      <p class="font-body-xl text-body-xl text-on-surface-variant leading-relaxed" appReveal revealType="fade-up" [revealDelay]="200">
         Connect directly with our collective for inquiries, bridal consignments, and export logistics.
       </p>
     </header>
 
     <ng-container *ngIf="company$ | async as company; else fallbackCompany">
       <!-- Streamlined Two-Column Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-gutter items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-gutter items-start" appReveal revealType="fade-up" [revealDelay]="250">
 
         <!-- Left Column: Contact Details (Address, Email, Phone, WhatsApp) -->
         <div class="lg:col-span-5 flex flex-col gap-space-lg">
@@ -60,7 +60,7 @@
                 </a>
               </div>
             </div>
-            <div class="w-full border-t border-outline-variant/30"></div>
+            <div class="w-full border-t border-rule"></div>
             <!-- Email -->
             <div class="flex items-start gap-space-md">
               <div
@@ -91,14 +91,16 @@
               <div class="flex flex-col flex-1">
                 <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">WhatsApp
                   Number</span>
-                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors"
-                  [href]="getWhatsAppUrl(company)" target="_blank" rel="noopener noreferrer">
+                <!-- CHANGED: Replaced wa.me direct link with openEnquiry() modal trigger -->
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors cursor-pointer"
+                  href="#" (click)="openEnquiry($event)">
                   {{ company.whatsapp || company.phoneNumber || '+91 94421 88200' }}
                 </a>
               </div>
             </div>
-            <a class="mt-space-xs flex items-center justify-center gap-space-sm w-full py-3.5 px-space-lg bg-primary hover:bg-primary-fixed text-on-primary font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] font-semibold transition-all duration-300 rounded-[2px] shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
-              [href]="getWhatsAppUrl(company)" target="_blank" rel="noopener noreferrer">
+            <!-- CHANGED: Replaced wa.me direct link with openEnquiry() modal trigger -->
+            <a class="mt-space-xs flex items-center justify-center gap-space-sm w-full py-3.5 px-space-lg bg-primary hover:bg-primary-fixed text-on-primary font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] font-semibold transition-all duration-300 rounded-[2px] shadow-lg hover:shadow-gold-glow hover:-translate-y-0.5 cursor-pointer"
+              href="#" (click)="openEnquiry($event)">
               <span>Chat on WhatsApp</span>
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </a>
@@ -120,7 +122,7 @@
             </div>
             <!-- Interactive Google Map Embed -->
             <div
-              class="relative w-full h-[460px] rounded-[2px] overflow-hidden border border-outline-variant/30 bg-surface-container-high">
+              class="relative w-full h-[460px] rounded-[2px] overflow-hidden border border-rule bg-surface-container-high">
               <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.562062543457!2d77.8305199!3d12.7419678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae71b2531df3dd%3A0x4342c27189f03b4f!2sImai%20Flora!5e0!3m2!1sen!2sus!4v1789390404612!5m2!1sen!2sus"
                 title="Imai Flora Floriculture Collective Hosur Location Map">
@@ -182,7 +184,7 @@
                 </a>
               </div>
             </div>
-            <div class="w-full border-t border-outline-variant/30"></div>
+            <div class="w-full border-t border-rule"></div>
             <div class="flex items-start gap-space-md">
               <div
                 class="w-10 h-10 rounded-[2px] bg-surface flex items-center justify-center text-primary shrink-0 shadow-sm">
@@ -211,14 +213,16 @@
               <div class="flex flex-col flex-1">
                 <span class="font-eyebrow-sm text-eyebrow-sm text-primary uppercase tracking-wider mb-space-xs">WhatsApp
                   Number</span>
-                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors"
-                  href="https://wa.me/919442188200" target="_blank" rel="noopener noreferrer">
+                <!-- CHANGED: Replaced fallback wa.me link with openEnquiry() modal trigger -->
+                <a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors cursor-pointer"
+                  href="#" (click)="openEnquiry($event)">
                   +91 94421 88200
                 </a>
               </div>
             </div>
-            <a class="mt-space-xs flex items-center justify-center gap-space-sm w-full py-3.5 px-space-lg bg-primary hover:bg-primary-fixed text-on-primary font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] font-semibold transition-all duration-300 rounded-[2px] shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
-              href="https://wa.me/919442188200" target="_blank" rel="noopener noreferrer">
+            <!-- CHANGED: Replaced fallback wa.me link with openEnquiry() modal trigger -->
+            <a class="mt-space-xs flex items-center justify-center gap-space-sm w-full py-3.5 px-space-lg bg-primary hover:bg-primary-fixed text-on-primary font-eyebrow-sm text-eyebrow-sm uppercase tracking-[0.18em] font-semibold transition-all duration-300 rounded-[2px] shadow-lg hover:shadow-gold-glow hover:-translate-y-0.5 cursor-pointer"
+              href="#" (click)="openEnquiry($event)">
               <span>Chat on WhatsApp</span>
               <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </a>
@@ -237,7 +241,7 @@
               <span class="font-code-sm text-code-sm text-on-surface-variant">Hosur, Tamil Nadu</span>
             </div>
             <div
-              class="relative w-full h-[460px] rounded-[2px] overflow-hidden border border-outline-variant/30 bg-surface-container-high">
+              class="relative w-full h-[460px] rounded-[2px] overflow-hidden border border-rule bg-surface-container-high">
               <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3891.562062543457!2d77.8305199!3d12.7419678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae71b2531df3dd%3A0x4342c27189f03b4f!2sImai%20Flora!5e0!3m2!1sen!2sus!4v1789390404612!5m2!1sen!2sus"
                 title="Imai Flora Floriculture Collective Hosur Location Map">

@@ -1,57 +1,68 @@
-<div class="wrap" style="padding-top: 40px; padding-bottom: 40px;">
+<div class="wrap" style="padding-top: 40px; padding-bottom: 60px;">
+  <!-- Section Head with Scroll Reveal (A) -->
   <div class="section-head">
-    <span class="eyebrow">Our Collections</span>
-    <h2>Explore by Category</h2>
+    <span class="eyebrow" appReveal revealType="fade-up" [revealDelay]="0">Our Collections</span>
+    <h2 appReveal revealType="fade-up" [revealDelay]="100">Explore by Category</h2>
   </div>
 
-  <div style="margin-bottom: 30px;">
+  <div style="margin-bottom: 30px;" appReveal revealType="fade-up" [revealDelay]="150">
     <input type="text" 
            placeholder="Search collections..." 
            [ngModel]="searchTerm" 
            (input)="onSearch($event)" 
-           style="width: 100%; max-width: 400px; padding: 12px; background: #322F2A; border: 1px solid rgba(228,211,181,0.18); color: #F4EFE6; border-radius: 2px;">
+           style="width: 100%; max-width: 400px; padding: 12px 14px; background: var(--surface-alt); border: 1px solid var(--rule); color: var(--text-strong); border-radius: 2px;">
   </div>
 
-  <div *ngIf="loading" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
-    <!-- Skeletons -->
-    <div *ngFor="let i of [1,2,3,4,5,6]" style="background: #2B2926; border: 1px solid rgba(228,211,181,0.18); border-radius: 2px; height: 300px;"></div>
+  <!-- Skeletons while loading (I) -->
+  <div *ngIf="loading" class="craft-grid">
+    <app-skeleton *ngFor="let i of [1,2,3,4,5,6]" type="collection-card"></app-skeleton>
   </div>
 
-  <div *ngIf="error" style="color: #ffb4ab; padding: 20px; background: #93000a; border-radius: 2px;">
+  <!-- Error State (I) -->
+  <div *ngIf="error" style="color: var(--error-text); padding: 20px; background: var(--error-bg); border: 1px solid var(--error); border-radius: 2px;">
     {{ error }}
   </div>
 
-  <div *ngIf="!loading && !error && categoriesPage?.content?.length === 0" style="padding: 40px; text-align: center; color: #C9C2B4;">
+  <!-- Empty State (I) -->
+  <div *ngIf="!loading && !error && categoriesPage?.content?.length === 0" style="padding: 40px; text-align: center; color: var(--text-muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 2px;">
     No collections found matching "{{ searchTerm }}".
-    <button (click)="searchTerm=''; onSearch($any({target: {value: ''}}))" style="display: block; margin: 20px auto; background: transparent; border: 1px solid #C9AE85; color: #E4D3B5; padding: 10px 20px; border-radius: 2px; cursor: pointer;">Reset Search</button>
+    <button (click)="searchTerm=''; onSearch($any({target: {value: ''}}))" class="btn btn-line" style="display: block; margin: 20px auto;">Reset Search</button>
   </div>
 
+  <!-- Craft Grid with Stagger (B) and Whole Card Link (Task 2) -->
   <div *ngIf="!loading && !error && categoriesPage?.content?.length" class="craft-grid">
-    <div class="craft-card" *ngFor="let category of categoriesPage?.content">
+    <a
+      class="craft-card"
+      *ngFor="let category of categoriesPage?.content; let i = index"
+      [routerLink]="['/collections', category.name]"
+      [attr.aria-label]="'View ' + category.name + ' Collection'"
+      appReveal
+      revealType="fade-up"
+      [revealDelay]="(i % 6) * 100">
       <div class="img">
         <img [src]="category.imageUrl" [alt]="category.name">
       </div>
       <div class="body">
-        <h3>{{ category.name }}</h3>
+        <h3 class="card-title">{{ category.name }}</h3>
         <p>{{ category.description }}</p>
-        <div class="card-price-row">
-          <span style="font-size: 0.9rem; color: #C9C2B4;">{{ category.numberOfItems }} Garlands</span>
-          <a class="card-action-link" [routerLink]="['/collections', category.name]">View Collection →</a>
+        <div class="card-price-row" style="margin-top: auto;">
+          <span style="font-size: 0.9rem; color: var(--text-muted);">{{ category.numberOfItems }} Garlands</span>
+          <span class="card-action-link">View Collection <span class="card-arrow" aria-hidden="true">→</span></span>
         </div>
       </div>
-    </div>
+    </a>
   </div>
 
   <!-- Pagination -->
-  <div *ngIf="categoriesPage && categoriesPage.page.totalPages > 1" style="display: flex; justify-content: center; gap: 10px; margin-top: 40px; border-top: 1px solid rgba(228,211,181,0.08); border-bottom: 1px solid rgba(228,211,181,0.08); padding: 10px 0;">
-    <button [disabled]="categoriesPage.page.number === 0" (click)="goToPage(currentPage - 1)" style="background: transparent; border: none; color: #C9AE85; cursor: pointer; padding: 5px 10px;">PREV</button>
+  <div *ngIf="categoriesPage && categoriesPage.page.totalPages > 1" style="display: flex; justify-content: center; gap: 10px; margin-top: 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 12px 0;">
+    <button [disabled]="categoriesPage.page.number === 0" (click)="goToPage(currentPage - 1)" style="background: transparent; border: none; color: var(--gold-text); cursor: pointer; padding: 6px 12px; font-weight: 500;">PREV</button>
     <button *ngFor="let page of [].constructor(categoriesPage.page.totalPages); let i = index" 
             (click)="goToPage(i)" 
-            [style.color]="i === currentPage ? '#F4EFE6' : '#7E776E'"
-            [style.borderBottom]="i === currentPage ? '1px solid #C9AE85' : 'none'"
-            style="background: transparent; border: none; cursor: pointer; padding: 5px 10px;">
+            [style.color]="i === currentPage ? 'var(--text-strong)' : 'var(--text-subtle)'"
+            [style.borderBottom]="i === currentPage ? '2px solid var(--gold)' : 'none'"
+            style="background: transparent; border: none; cursor: pointer; padding: 6px 12px; font-weight: 500;">
       {{ i + 1 }}
     </button>
-    <button [disabled]="categoriesPage.page.number === categoriesPage.page.totalPages - 1" (click)="goToPage(currentPage + 1)" style="background: transparent; border: none; color: #C9AE85; cursor: pointer; padding: 5px 10px;">NEXT</button>
+    <button [disabled]="categoriesPage.page.number === categoriesPage.page.totalPages - 1" (click)="goToPage(currentPage + 1)" style="background: transparent; border: none; color: var(--gold-text); cursor: pointer; padding: 6px 12px; font-weight: 500;">NEXT</button>
   </div>
 </div>
